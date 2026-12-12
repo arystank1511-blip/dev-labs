@@ -1,0 +1,18 @@
+# Clarification Eval
+
+A small offline CLI to compare a prompt assistant's clarifying questions against labeled examples. It evaluates which information slots were asked about, not writing quality.
+
+## Run
+
+Python 3.10+, no third-party dependencies.
+
+    python eval.py expected.jsonl predicted.jsonl
+    python -m unittest -v
+
+The included examples are fictional and the predictions are handwritten. The sample should give one exact case out of two and one unneeded question. This is a demonstration, not a model benchmark.
+
+## Architecture
+
+JSONL gold labels and predictions → validation and exact case-ID matching → per-slot precision/recall, per-case exact match and an error list. Undefined ratios are JSON null. Exit 2 means invalid input, not a poor score.
+
+For a real comparison, run both candidates on the same held-out prompts, map each question to a slot with one fixed labeling guide, and supply separate prediction files. Report results by language once there are enough cases. Never use private project data as a fixture.
