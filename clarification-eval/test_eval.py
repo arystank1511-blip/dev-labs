@@ -1,8 +1,11 @@
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from eval import load, score
+from eval import compare, load, score
 
 
 class EvaluationTests(unittest.TestCase):
@@ -36,3 +39,32 @@ class EvaluationTests(unittest.TestCase):
             p.write_text("")
             with self.assertRaisesRegex(ValueError, "no cases"):
                 load(p, "expected")
+
+    def test_compare_reports_fixes_and_regressions_even_when_exact_count_is_unchanged(self):
+        expected = {"a": {"format"}, "b": set(), "c": {"audience"}}
+        base = {"a": set(), "b": set(), "c": {"tone"}}
+        candidate = {"a": {"format"}, "b": {"audience"}, "c": set()}
+        result = compare(expected, base, candidate)
+        self.assertEqual(result["delta"]["exact"], 0)
+        self.assertEqual(result["transitions"], {
+            "fixed": ["a"], "regressed": ["b"], "changed_still_wrong": ["c"]})
+
+    def test_compare_does_not_invent_a_delta_for_undefined_precision(self):
+        result = compare({"a": {"format"}}, {"a": set()}, {"a": {"format"}})
+        self.assertIsNone(result["delta"]["precision"])
+        self.assertEqual(result["delta"]["recall"], 1)
+
+    def test_compare_requires_both_files_to_cover_all_cases(self):
+        with self.assertRaisesRegex(ValueError, "missing"):
+            compare({"a": set(), "b": set()}, {"a": set()}, {"a": set(), "b": set()})
+
+    def test_cli_comparison_fixture(self):
+        run = subprocess.run(
+            [sys.executable, "eval.py", "expected.jsonl", "predicted.jsonl",
+             "--baseline", "baseline.jsonl"],
+            cwd=Path(__file__).parent, check=True, capture_output=True, text=True,
+        )
+        report = json.loads(run.stdout)
+        self.assertEqual(report["transitions"]["fixed"], ["ru-missing-format"])
+        self.assertEqual(report["transitions"]["regressed"], ["kk-complete"])
+        self.assertEqual(report["delta"]["exact"], 0)

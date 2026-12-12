@@ -9,6 +9,12 @@ Python 3.10+, no third-party dependencies.
     python eval.py expected.jsonl predicted.jsonl
     python -m unittest -v
 
+Compare two prediction files on exactly the same cases:
+
+    python eval.py expected.jsonl predicted.jsonl --baseline baseline.jsonl
+
+The comparison returns both scores and candidate-minus-baseline deltas. A positive delta in missed or unnecessary slots (`fn` or `fp`) is worse. Per-case transitions list fixes, regressions, and changes that leave a case wrong. The synthetic comparison keeps exact match at 1/2 but fixes the Russian example and regresses on the Kazakh one.
+
 The included examples are fictional and the predictions are handwritten. The sample should give one exact case out of two and one unneeded question. This is a demonstration, not a model benchmark.
 
 ## Architecture
