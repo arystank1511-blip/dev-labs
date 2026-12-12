@@ -68,3 +68,32 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(report["transitions"]["fixed"], ["ru-missing-format"])
         self.assertEqual(report["transitions"]["regressed"], ["kk-complete"])
         self.assertEqual(report["delta"]["exact"], 0)
+
+    def test_language_breakdown_for_comparison(self):
+        run = subprocess.run(
+            [sys.executable, "eval.py", "expected.jsonl", "predicted.jsonl",
+             "--baseline", "baseline.jsonl", "--by-language"],
+            cwd=Path(__file__).parent, check=True, capture_output=True, text=True,
+        )
+        groups = json.loads(run.stdout)["by_language"]
+        self.assertEqual(groups["ru"]["delta"]["exact"], 1)
+        self.assertEqual(groups["kk"]["delta"]["exact"], -1)
+        self.assertEqual(groups["ru"]["candidate"]["cases"], 1)
+
+    def test_language_metadata_is_required_only_when_requested(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "input.jsonl"
+            p.write_text('{"id":"a","expected":[]}\n', encoding="utf-8")
+            self.assertEqual(load(p, "expected"), {"a": set()})
+            with self.assertRaisesRegex(ValueError, "language"):
+                load(p, "expected", {})
+
+    def test_language_breakdown_for_single_prediction(self):
+        run = subprocess.run(
+            [sys.executable, "eval.py", "expected.jsonl", "predicted.jsonl",
+             "--by-language"], cwd=Path(__file__).parent,
+            check=True, capture_output=True, text=True,
+        )
+        groups = json.loads(run.stdout)["by_language"]
+        self.assertEqual(groups["ru"]["exact"], 1)
+        self.assertEqual(groups["kk"]["fp"], 1)

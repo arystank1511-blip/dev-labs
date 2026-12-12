@@ -1,2 +1,2 @@
-{"id":"ru-missing-format","brief":"Напиши инструкцию для новичка по записи на консультацию.","expected":["format"]}
-{"id":"kk-complete","brief":"Бірінші курс студентіне Python орнату туралы 5 қадамдық тізім жаз. Қазақша жаз.","expected":[]}
+{"id":"ru-missing-format","brief":"Напиши инструкцию для новичка по записи на консультацию.","expected":["format"],"language":"ru"}
+{"id":"kk-complete","brief":"Бірінші курс студентіне Python орнату туралы 5 қадамдық тізім жаз. Қазақша жаз.","expected":[],"language":"kk"}
