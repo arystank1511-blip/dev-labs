@@ -30,3 +30,12 @@ Add `--by-language` to a single run or a baseline comparison. Each gold row need
     python eval.py expected.jsonl predicted.jsonl --baseline baseline.jsonl --by-language
 
 In the included two-case synthetic fixture, exact matches change by +1 for Russian and -1 for Kazakh, cancelling out overall. With one case per language this only demonstrates reporting, not relative model quality.
+
+## Paired Russian–Kazakh fixture
+
+[`fixtures/paired-ru-kk.jsonl`](fixtures/paired-ru-kk.jsonl) has six fictional intents, each expressed once in Russian and once in Kazakh. Four pairs need clarification; two can proceed as written. Use it for repeatable smoke checks, not to infer population-level language or model quality. Since the labels are public, don't show this file to the evaluated system or use it to tune a model you then claim to evaluate independently.
+
+1. Export only each row's `id` and `brief`. Run both candidates on the same briefs, with identical context and no answer labels.
+2. Map the questions they actually ask to `{"id":"ru-deadline","predicted":["date"]}` rows. Freeze the slot vocabulary and mapping before scoring. Use an empty array if there is no question. Deduplicate paraphrases of the same question.
+3. Label as expected only slots that block satisfying an explicit requirement. Here they are `date` (exact reminder date), `recipient` (name required in the message), `language` (user-owned output language choice), and `length` (incompatible required word counts). Map other distinct question topics to their own stable slot names so the evaluator counts them as unnecessary; don't silently drop them.
+4. Score with `python eval.py fixtures/paired-ru-kk.jsonl predictions.jsonl --by-language`. Add `--baseline earlier.jsonl` for a comparison. Report the case counts along with exact matches and missed/unnecessary slots, and inspect disagreements pair by pair.
