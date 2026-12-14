@@ -39,3 +39,17 @@ In the included two-case synthetic fixture, exact matches change by +1 for Russi
 2. Map the questions they actually ask to `{"id":"ru-deadline","predicted":["date"]}` rows. Freeze the slot vocabulary and mapping before scoring. Use an empty array if there is no question. Deduplicate paraphrases of the same question.
 3. Label as expected only slots that block satisfying an explicit requirement. Here they are `date` (exact reminder date), `recipient` (name required in the message), `language` (user-owned output language choice), and `length` (incompatible required word counts). Map other distinct question topics to their own stable slot names so the evaluator counts them as unnecessary; don't silently drop them.
 4. Score with `python eval.py fixtures/paired-ru-kk.jsonl predictions.jsonl --by-language`. Add `--baseline earlier.jsonl` for a comparison. Report the case counts along with exact matches and missed/unnecessary slots, and inspect disagreements pair by pair.
+
+### Compare outcomes for the same intent
+
+    python eval.py fixtures/paired-ru-kk.jsonl predictions.jsonl --by-language --by-pair
+
+`--by-pair` groups by `pair` and reports matched slots in both languages,
+Russian only, Kazakh only, or neither, with the affected pair IDs. For example,
+two systems can both get 3/6 cases right per language, yet one can get both
+languages right on three intents while the other gets both right on none.
+A comparison with `--baseline` also reports candidate-minus-baseline counts.
+
+Each pair must contain one `ru` case and one `kk` case with the same gold slots.
+Missing, duplicate, or incompatible pair members make this report an input
+error; the existing unpaired commands still work without pair metadata.

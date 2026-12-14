@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 
-def load(path, fields, languages=None):
+def load(path, fields, languages=None, pairs=None):
     cases = {}
     for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
@@ -25,6 +25,11 @@ def load(path, fields, languages=None):
                 if not isinstance(language, str) or not language.strip():
                     raise ValueError("language must be a nonempty string")
                 languages[key] = language.strip().lower()
+            if pairs is not None:
+                pair = row.get("pair")
+                if not isinstance(pair, str) or not pair.strip():
+                    raise ValueError("pair must be a nonempty string")
+                pairs[key] = pair.strip()
             cases[key] = set(value)
         except ValueError as exc:
             raise ValueError(f"{path}:{lineno}: {exc}") from exc
@@ -90,21 +95,65 @@ def language_breakdown(expected, predicted, languages, baseline=None):
     return output
 
 
+def paired_breakdown(expected, predicted, languages, pairs):
+    groups = {}
+    for key in expected:
+        pair, language = pairs[key], languages[key]
+        members = groups.setdefault(pair, {})
+        if language not in {"ru", "kk"}:
+            raise ValueError(f"pair {pair!r} has unsupported language {language!r}")
+        if language in members:
+            raise ValueError(f"pair {pair!r} contains duplicate {language!r} cases")
+        members[language] = key
+    outcomes = {k: [] for k in ("both_exact", "ru_only", "kk_only", "neither_exact")}
+    for pair, members in sorted(groups.items()):
+        missing = {"ru", "kk"} - members.keys()
+        if missing:
+            raise ValueError(f"pair {pair!r} is missing {', '.join(sorted(missing))}")
+        ru, kk = members["ru"], members["kk"]
+        if expected[ru] != expected[kk]:
+            raise ValueError(f"pair {pair!r} has different gold slots")
+        outcome = {
+            (True, True): "both_exact",
+            (True, False): "ru_only",
+            (False, True): "kk_only",
+            (False, False): "neither_exact",
+        }[(predicted[ru] == expected[ru], predicted[kk] == expected[kk])]
+        outcomes[outcome].append(pair)
+    return {"pairs": len(groups),
+            "counts": {label: len(ids) for label, ids in outcomes.items()},
+            "pair_ids": outcomes}
+
+
+
 def main():
     ap = argparse.ArgumentParser(description="Score expected versus predicted clarification slots.")
     ap.add_argument("expected", type=Path)
     ap.add_argument("predicted", type=Path)
     ap.add_argument("--baseline", type=Path, help="Compare the candidate with this prediction file.")
     ap.add_argument("--by-language", action="store_true", help="Group scores by gold-case language.")
+    ap.add_argument("--by-pair", action="store_true", help="Compare exact outcomes across RU/KK pairs.")
     args = ap.parse_args()
     try:
-        languages = {} if args.by_language else None
-        expected = load(args.expected, "expected", languages)
+        languages = {} if args.by_language or args.by_pair else None
+        pairs = {} if args.by_pair else None
+        expected = load(args.expected, "expected", languages, pairs)
         predicted = load(args.predicted, "predicted")
         baseline = load(args.baseline, "predicted") if args.baseline is not None else None
         result = score(expected, predicted) if baseline is None else compare(expected, baseline, predicted)
-        if languages is not None:
+        if args.by_language:
             result["by_language"] = language_breakdown(expected, predicted, languages, baseline)
+        if args.by_pair:
+            after = paired_breakdown(expected, predicted, languages, pairs)
+            if baseline is None:
+                result["by_pair"] = after
+            else:
+                before = paired_breakdown(expected, baseline, languages, pairs)
+                result["by_pair"] = {
+                    "baseline": before,
+                    "candidate": after,
+                    "delta": {k: n - before["counts"][k] for k, n in after["counts"].items()},
+                }
     except (OSError, ValueError) as exc:
         ap.exit(2, f"{exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
