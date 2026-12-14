@@ -53,3 +53,24 @@ A comparison with `--baseline` also reports candidate-minus-baseline counts.
 Each pair must contain one `ru` case and one `kk` case with the same gold slots.
 Missing, duplicate, or incompatible pair members make this report an input
 error; the existing unpaired commands still work without pair metadata.
+
+### Export prompts and a baseline
+
+    python prepare.py run
+
+This creates a new directory with `prompts.jsonl` (only IDs and briefs),
+`never-ask.jsonl` (explicit no-question predictions), and `report.json`.
+The public fixture should give 4/12 exact and 8 missed slots. This is a
+deterministic baseline, not a model. A failed model call or parse is not an empty
+prediction: retry or report the failure instead of replacing it with `[]`.
+
+To check already-captured candidate predictions against a reference:
+
+    python eval.py fixtures/paired-ru-kk.jsonl candidate.jsonl --baseline reference.jsonl --by-pair --fail-on-regression
+
+The gate exits 1 if exact matches decline, missed slots increase, or needless
+slots increase in any language. It still writes the JSON report. Bad input
+exits 2. For PRs, CI tests the gate offline; it evaluates actual predictions
+only when both `predictions/reference.jsonl` and `predictions/candidate.jsonl`
+are present in this lab. Keep a private holdout and its outputs out of the
+public repo and run the same command on them locally.

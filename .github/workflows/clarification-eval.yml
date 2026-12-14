@@ -1,0 +1,40 @@
+name: Clarification Eval
+on:
+  pull_request:
+    paths: ['clarification-eval/**', '.github/workflows/clarification-eval.yml']
+  push:
+    branches: [main]
+    paths: ['clarification-eval/**', '.github/workflows/clarification-eval.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: clarification-eval
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test CLI and export
+        run: |
+          python3 -m unittest -v
+          python3 prepare.py "$RUNNER_TEMP/eval-demo"
+      - name: Check captured predictions when provided
+        run: |
+          if [ ! -f predictions/reference.jsonl ] && [ ! -f predictions/candidate.jsonl ]; then
+            echo "No captured predictions; ran offline tests only." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          set +e
+          python3 eval.py fixtures/paired-ru-kk.jsonl predictions/candidate.jsonl \
+            --baseline predictions/reference.jsonl --by-pair --fail-on-regression > "$RUNNER_TEMP/clarification.json"
+          result=$?
+          {
+            printf '### Clarification evaluation\n\n```json\n'
+            cat "$RUNNER_TEMP/clarification.json"
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"

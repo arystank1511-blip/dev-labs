@@ -133,15 +133,19 @@ def main():
     ap.add_argument("--baseline", type=Path, help="Compare the candidate with this prediction file.")
     ap.add_argument("--by-language", action="store_true", help="Group scores by gold-case language.")
     ap.add_argument("--by-pair", action="store_true", help="Compare exact outcomes across RU/KK pairs.")
+    ap.add_argument("--fail-on-regression", action="store_true",
+                    help="Exit 1 if exact falls or missed/unneeded slots rise in any language.")
     args = ap.parse_args()
+    if args.fail_on_regression and args.baseline is None:
+        ap.error("--fail-on-regression requires --baseline")
     try:
-        languages = {} if args.by_language or args.by_pair else None
+        languages = {} if args.by_language or args.by_pair or args.fail_on_regression else None
         pairs = {} if args.by_pair else None
         expected = load(args.expected, "expected", languages, pairs)
         predicted = load(args.predicted, "predicted")
         baseline = load(args.baseline, "predicted") if args.baseline is not None else None
         result = score(expected, predicted) if baseline is None else compare(expected, baseline, predicted)
-        if args.by_language:
+        if args.by_language or args.fail_on_regression:
             result["by_language"] = language_breakdown(expected, predicted, languages, baseline)
         if args.by_pair:
             after = paired_breakdown(expected, predicted, languages, pairs)
@@ -156,8 +160,20 @@ def main():
                 }
     except (OSError, ValueError) as exc:
         ap.exit(2, f"{exc}\n")
+    if args.fail_on_regression:
+        regressions = []
+        for lang, comparison in result["by_language"].items():
+            diff = comparison["delta"]
+            for metric in ("exact", "fn", "fp"):
+                worsened = diff[metric] < 0 if metric == "exact" else diff[metric] > 0
+                if worsened:
+                    regressions.append({"language": lang, "metric": metric, "delta": diff[metric]})
+        result["regression_gate"] = {"passed": not regressions, "regressions": regressions}
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.fail_on_regression and not result["regression_gate"]["passed"]:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
