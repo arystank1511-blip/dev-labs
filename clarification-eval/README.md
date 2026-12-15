@@ -74,3 +74,23 @@ exits 2. For PRs, CI tests the gate offline; it evaluates actual predictions
 only when both `predictions/reference.jsonl` and `predictions/candidate.jsonl`
 are present in this lab. Keep a private holdout and its outputs out of the
 public repo and run the same command on them locally.
+
+### Run a local policy comparison
+
+Use the same llama.cpp server, weights, chat template, and decoding for both
+arms. The server must already be listening on loopback (default port 8080).
+Choose labeled tasks using the probe's fixed slot vocabulary:
+`duration`, `budget`, `city`, `source`, `language`, `recipient`, `format`, `other`.
+The public scoring fixtures use additional slots and are not a model benchmark.
+
+    python prepare.py probe-input --gold private-gold.jsonl
+    python local_probe.py probe-input/prompts.jsonl arm-a --policy original
+    python local_probe.py probe-input/prompts.jsonl arm-b --policy blockers-only
+    python eval.py private-gold.jsonl arm-b/predictions.jsonl --baseline arm-a/predictions.jsonl --by-language --by-pair
+
+The second arm adds one decision rule: ask only when a hard requirement is
+blocked. Explicitly allowed placeholders and delegated choices are not
+blockers. Only the brief is sent to the local server; IDs stay in the output
+for matching. Failed requests or invalid output appear in a separate trace,
+never as an empty prediction. Compare only complete runs. This measures slot
+selection, not the wording of questions or fidelity of generated prompts.
