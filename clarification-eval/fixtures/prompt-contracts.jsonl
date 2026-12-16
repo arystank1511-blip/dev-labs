@@ -1,0 +1,4 @@
+{"id":"p01","language":"ru","required":["2027-01-18"]}
+{"id":"p02","language":"kk","required":["2027-01-18"]}
+{"id":"p03","language":"ru","required":["[дата]"]}
+{"id":"p04","language":"kk","required":["[күн]"]}

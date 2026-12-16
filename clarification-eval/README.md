@@ -94,3 +94,23 @@ blockers. Only the brief is sent to the local server; IDs stay in the output
 for matching. Failed requests or invalid output appear in a separate trace,
 never as an empty prediction. Compare only complete runs. This measures slot
 selection, not the wording of questions or fidelity of generated prompts.
+
+### Check final prompt retention (RU/KK)
+
+Question selection and preserving the user's answer are different checks.
+Capture the final prompt after clarification (or after proceeding without a
+question) as JSONL records with `id` and `prompt`. Keep the contracts separate
+from model inputs. Use the same synthetic request in both languages: write a
+school exhibition invitation. In p01/p02 the exact date is required and the
+user supplies 2027-01-18. In p03/p04 a placeholder is explicitly permitted; the
+prompt should keep [дата] or [күн], without inventing an ISO-formatted date.
+
+    python prompt_check.py fixtures/prompt-contracts.jsonl fixtures/prompt-good.jsonl
+    python prompt_check.py fixtures/prompt-contracts.jsonl fixtures/prompt-bad.jsonl
+
+The examples are hand-written, not model outputs: expect 4/4 and 0/4
+respectively. The checker reports missing case-sensitive literals and ISO-style
+dates not listed among the required literals, by language and case. Exit 0
+means all passed, 1 means a check failed, and 2 means input was invalid. This
+does not verify that a question was asked, recognize other date formats, or
+evaluate overall prompt quality. No live app or model is called.
