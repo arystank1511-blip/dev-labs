@@ -1,4 +1,4 @@
-"""Check literal retention and unexpected ISO-style dates in final prompts."""
+"""Check literal retention and unexpected dates in final prompts."""
 import argparse
 from collections import defaultdict
 import json
@@ -7,6 +7,34 @@ import re
 import sys
 
 ISO_DATE = re.compile(r"(?<!\w)[0-9]{4}-[0-9]{2}-[0-9]{2}(?!\w)")
+
+
+DAY = r"(?:0?[1-9]|[12][0-9]|3[01])"
+MONTH = r"(?:0?[1-9]|1[0-2])"
+MONTH_WORDS = (
+    r"января|февраля|марта|апреля|мая|июня|июля|августа|сентября|"
+    r"октября|ноября|декабря|"
+    r"(?:қаңтар|ақпан|наурыз|сәуір|мамыр|маусым|шілде|тамыз|"
+    r"қыркүйек|қазан|қараша|желтоқсан)(?:да|де|та|те|ға|ге|қа|ке)?|"
+    r"қаңтардың|ақпанның|наурыздың|сәуірдің|мамырдың|маусымның|шілденің|"
+    r"тамыздың|қыркүйектің|қазанның|қарашаның|желтоқсанның"
+)
+LOCAL_DATES = (
+    re.compile(rf"(?<!\w){DAY}(?:-(?:го|е))?[^\S\r\n]+(?:{MONTH_WORDS})(?!\w)",
+               re.IGNORECASE),
+    re.compile(rf"(?<![\w.]){DAY}\.{MONTH}\.[0-9]{{4}}(?!\w)"),
+)
+# Kazakh also allows month in the genitive followed by the ordinal day.
+KK_MONTH_FIRST = re.compile(
+    rf"(?<!\w)(?:қаңтардың|ақпанның|наурыздың|сәуірдің|мамырдың|маусымның|"
+    rf"шілденің|тамыздың|қыркүйектің|қазанның|қарашаның|желтоқсанның)"
+    rf"[^\S\r\n]+{DAY}-(?:і|ы|інде|ында|не|на)(?!\w)", re.IGNORECASE,
+)
+
+
+def local_date_mentions(prompt):
+    return sorted({m[0] for pattern in (*LOCAL_DATES, KK_MONTH_FIRST)
+                   for m in pattern.finditer(prompt)})
 
 
 def read_rows(path):
@@ -47,6 +75,10 @@ def check(contracts, outputs):
             raise ValueError(f"{key}: required must contain nonempty strings")
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError(f"{key}: prompt must be a nonempty string")
+        forbid_local_dates = row.get("forbid_local_dates", False)
+        if not isinstance(forbid_local_dates, bool):
+            raise ValueError(f"{key}: forbid_local_dates must be a boolean")
+        local_dates = local_date_mentions(prompt) if forbid_local_dates else []
         allowed_dates = set(ISO_DATE.findall(" ".join(required)))
         found_dates = set(ISO_DATE.findall(prompt))
         unexpected = sorted(found_dates - allowed_dates)
@@ -55,10 +87,11 @@ def check(contracts, outputs):
             if (value not in found_dates if ISO_DATE.fullmatch(value) else value not in prompt)
         ]
         by_language[language]["total"] += 1
-        if missing or unexpected:
+        if missing or unexpected or local_dates:
             failures.append({
                 "id": key, "language": language,
                 "missing_literals": missing, "unexpected_iso_dates": unexpected,
+                **({"unexpected_local_dates": local_dates} if forbid_local_dates else {}),
             })
         else:
             by_language[language]["passed"] += 1

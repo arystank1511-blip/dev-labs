@@ -103,7 +103,7 @@ question) as JSONL records with `id` and `prompt`. Keep the contracts separate
 from model inputs. Use the same synthetic request in both languages: write a
 school exhibition invitation. In p01/p02 the exact date is required and the
 user supplies 2027-01-18. In p03/p04 a placeholder is explicitly permitted; the
-prompt should keep [дата] or [күн], without inventing an ISO-formatted date.
+prompt should keep [дата] or [күн], without inventing a concrete date.
 
     python prompt_check.py fixtures/prompt-contracts.jsonl fixtures/prompt-good.jsonl
     python prompt_check.py fixtures/prompt-contracts.jsonl fixtures/prompt-bad.jsonl
@@ -112,5 +112,11 @@ The examples are hand-written, not model outputs: expect 4/4 and 0/4
 respectively. The checker reports missing case-sensitive literals and ISO-style
 dates not listed among the required literals, by language and case. Exit 0
 means all passed, 1 means a check failed, and 2 means input was invalid. This
-does not verify that a question was asked, recognize other date formats, or
-evaluate overall prompt quality. No live app or model is called.
+does not verify that a question was asked or evaluate overall prompt quality.
+Contracts with `"forbid_local_dates": true` also flag common non-ISO date
+mentions even when the placeholder is present, e.g. `18 января`,
+`18 қаңтарда`, `қаңтардың 18-і`, or `18.01.2027`. These matches are reported
+separately as `unexpected_local_dates`. This is an opt-in heuristic for
+placeholder-only cases: it deliberately does not replace the exact ISO
+requirement in p01/p02, recognize every date phrasing (e.g. a day in words),
+or decide whether a date mention was negated. No live app or model is called.

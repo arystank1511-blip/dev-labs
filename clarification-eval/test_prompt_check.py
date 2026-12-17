@@ -35,7 +35,8 @@ class PromptCheckTest(unittest.TestCase):
         self.assertEqual(failures["p01"]["missing_literals"], ["2027-01-18"])
         self.assertEqual(failures["p02"]["unexpected_iso_dates"], [])
         self.assertEqual(failures["p03"]["missing_literals"], [])
-        self.assertEqual(failures["p03"]["unexpected_iso_dates"], ["2027-01-18"])
+        self.assertEqual(failures["p03"]["unexpected_iso_dates"], [])
+        self.assertEqual(failures["p03"]["unexpected_local_dates"], ["18 января"])
         self.assertEqual(failures["p04"]["missing_literals"], ["[күн]"])
 
     def test_duplicate_cli_is_invalid(self):
@@ -57,6 +58,34 @@ class PromptCheckTest(unittest.TestCase):
         contracts = {"p01": {"language": "ru", "required": ["2027-01-18"]}}
         outputs = {"p01": {"prompt": "2027-01-180"}}
         self.assertEqual(check(contracts, outputs)["failures"][0]["missing_literals"], ["2027-01-18"])
+
+    def test_placeholder_does_not_hide_non_iso_date(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-good.jsonl")
+        outputs["p03"]["prompt"] += " (18 января 2027 года или 18.01.2027)"
+        outputs["p04"]["prompt"] += " (2027 жылғы 18 ҚАҢТАРДА, қаңтардың 18-і)"
+        report = check(contracts, outputs)
+        self.assertEqual(report["passed"], 2)
+        self.assertEqual(
+            [row["unexpected_local_dates"] for row in report["failures"]],
+            [["18 января", "18.01.2027"], ["18 ҚАҢТАРДА", "қаңтардың 18-і"]],
+        )
+        self.assertTrue(all(not f["missing_literals"] for f in report["failures"]))
+
+    def test_boundary_and_opt_in(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-good.jsonl")
+        outputs["p01"]["prompt"] += " (18 января 2027 года)"
+        outputs["p03"]["prompt"] += " 18 участников, время 18:01, артикул X18.01.2027."
+        outputs["p04"]["prompt"] += " 118 қаңтарлық есеп"
+        self.assertEqual(check(contracts, outputs)["passed"], 4)
+
+    def test_local_date_flag_is_boolean(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-good.jsonl")
+        contracts["p03"]["forbid_local_dates"] = "false"
+        with self.assertRaisesRegex(ValueError, "must be a boolean"):
+            check(contracts, outputs)
 
     def test_empty_prompt_is_invalid(self):
         outputs = read_rows(FIXTURES / "prompt-good.jsonl")
