@@ -120,3 +120,23 @@ separately as `unexpected_local_dates`. This is an opt-in heuristic for
 placeholder-only cases: it deliberately does not replace the exact ISO
 requirement in p01/p02, recognize every date phrasing (e.g. a day in words),
 or decide whether a date mention was negated. No live app or model is called.
+
+
+### Detect conflicting dates in exact-date prompts
+
+An exact literal can survive in a note while the actual instruction asks
+for a different date. For date-required cases, opt in with
+`"check_local_conflicts": true` (incompatible with `forbid_local_dates`).
+The checker compares recognized local dates against permitted ISO dates.
+A matching month and day count as consistent when the year is unspecified;
+an explicit year in a dotted date or common RU/KK year phrase must also agree.
+It still requires the ISO literal. Conflicting mentions are reported separately
+as `conflicting_local_dates`, including their recognized year if available.
+
+    python prompt_check.py fixtures/prompt-contracts.jsonl fixtures/prompt-conflict.jsonl
+
+The synthetic controls pass; the two conflicting exact-date cases fail even
+though each contains the correct ISO date. This is a conservative mention
+heuristic, not a semantic judge: it doesn't know which dates are instructions,
+examples, corrections or negated dates, and doesn't parse all formats or
+relative dates like tomorrow. Use human review for those cases.

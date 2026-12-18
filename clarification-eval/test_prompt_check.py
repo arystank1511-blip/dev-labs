@@ -80,6 +80,63 @@ class PromptCheckTest(unittest.TestCase):
         outputs["p04"]["prompt"] += " 118 қаңтарлық есеп"
         self.assertEqual(check(contracts, outputs)["passed"], 4)
 
+    def test_conflict_cli_with_correct_iso_in_note(self):
+        result = self.cli(FIXTURES / "prompt-conflict.jsonl")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["passed"], 2)
+        self.assertEqual(report["by_language"], {
+            "ru": {"passed": 1, "total": 2}, "kk": {"passed": 1, "total": 2},
+        })
+        self.assertEqual(
+            [f["conflicting_local_dates"] for f in report["failures"]],
+            [["19 января 2027 года"], ["2027 жылғы 19 қаңтарға"]],
+        )
+        self.assertTrue(all(not f["missing_literals"] for f in report["failures"]))
+
+    def test_agreeing_local_dates_and_optional_year(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-good.jsonl")
+        outputs["p01"]["prompt"] += " (18 января 2027 года, 18.01.2027, 18 января)"
+        outputs["p02"]["prompt"] += " (2027 жылғы 18 ҚАҢТАРДА; қаңтардың 18-і)"
+        self.assertEqual(check(contracts, outputs)["passed"], 4)
+
+    def test_conflicting_year_without_changing_month_and_day(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-good.jsonl")
+        outputs["p01"]["prompt"] += " (18 января 2028 года, 18.01.2029)"
+        outputs["p02"]["prompt"] += " (2028 жылғы қаңтардың 18-і)"
+        report = check(contracts, outputs)
+        self.assertEqual(report["passed"], 2)
+        self.assertEqual([f["conflicting_local_dates"] for f in report["failures"]],
+                         [["18 января 2028 года", "18.01.2029"],
+                          ["2028 жылғы қаңтардың 18-і"]])
+
+    def test_local_agreement_does_not_replace_exact_iso(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-good.jsonl")
+        outputs["p01"]["prompt"] = "Напиши приглашение на 18 января 2027 года."
+        failure = check(contracts, outputs)["failures"][0]
+        self.assertEqual(failure["missing_literals"], ["2027-01-18"])
+        self.assertEqual(failure["conflicting_local_dates"], [])
+
+    def test_legacy_contract_can_opt_out(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-conflict.jsonl")
+        contracts["p01"].pop("check_local_conflicts")
+        self.assertEqual(check(contracts, outputs)["passed"], 3)
+
+    def test_conflict_mode_requires_iso_and_is_boolean(self):
+        contracts = read_rows(CONTRACTS)
+        outputs = read_rows(FIXTURES / "prompt-good.jsonl")
+        contracts["p01"]["check_local_conflicts"] = "true"
+        with self.assertRaisesRegex(ValueError, "must be a boolean"):
+            check(contracts, outputs)
+        contracts["p01"]["check_local_conflicts"] = True
+        contracts["p01"]["required"] = ["[дата]"]
+        with self.assertRaisesRegex(ValueError, "needs an ISO requirement"):
+            check(contracts, outputs)
+
     def test_local_date_flag_is_boolean(self):
         contracts = read_rows(CONTRACTS)
         outputs = read_rows(FIXTURES / "prompt-good.jsonl")

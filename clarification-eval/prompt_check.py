@@ -11,30 +11,73 @@ ISO_DATE = re.compile(r"(?<!\w)[0-9]{4}-[0-9]{2}-[0-9]{2}(?!\w)")
 
 DAY = r"(?:0?[1-9]|[12][0-9]|3[01])"
 MONTH = r"(?:0?[1-9]|1[0-2])"
-MONTH_WORDS = (
-    r"января|февраля|марта|апреля|мая|июня|июля|августа|сентября|"
-    r"октября|ноября|декабря|"
-    r"(?:қаңтар|ақпан|наурыз|сәуір|мамыр|маусым|шілде|тамыз|"
-    r"қыркүйек|қазан|қараша|желтоқсан)(?:да|де|та|те|ға|ге|қа|ке)?|"
-    r"қаңтардың|ақпанның|наурыздың|сәуірдің|мамырдың|маусымның|шілденің|"
-    r"тамыздың|қыркүйектің|қазанның|қарашаның|желтоқсанның"
-)
+RU_MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+KK_MONTHS = "қаңтар ақпан наурыз сәуір мамыр маусым шілде тамыз қыркүйек қазан қараша желтоқсан".split()
+KK_GENITIVE = (
+    "қаңтардың ақпанның наурыздың сәуірдің мамырдың маусымның шілденің "
+    "тамыздың қыркүйектің қазанның қарашаның желтоқсанның"
+).split()
+MONTH_FORMS = {}
+for month, (ru, kk, genitive) in enumerate(zip(RU_MONTHS, KK_MONTHS, KK_GENITIVE), 1):
+    for word in (ru, kk, genitive, *(kk + suffix for suffix in
+                                     ("да", "де", "та", "те", "ға", "ге", "қа", "ке"))):
+        MONTH_FORMS[word] = month
+
+MONTH_WORDS = "|".join(sorted(MONTH_FORMS, key=lambda word: (-len(word), word)))
 LOCAL_DATES = (
-    re.compile(rf"(?<!\w){DAY}(?:-(?:го|е))?[^\S\r\n]+(?:{MONTH_WORDS})(?!\w)",
+    re.compile(rf"(?<!\w)(?P<day>{DAY})(?:-(?:го|е))?[^\S\r\n]+"
+               rf"(?P<month_word>{MONTH_WORDS})(?!\w)", re.IGNORECASE),
+    re.compile(rf"(?<![\w.])(?P<day>{DAY})\.(?P<month>{MONTH})\."
+               rf"(?P<year>[0-9]{{4}})(?!\w)"),
+    # Kazakh month-first dates, e.g. қаңтардың 18-і.
+    re.compile(rf"(?<!\w)(?P<month_word>{'|'.join(KK_GENITIVE)})"
+               rf"[^\S\r\n]+(?P<day>{DAY})-(?:і|ы|інде|ында|не|на)(?!\w)",
                re.IGNORECASE),
-    re.compile(rf"(?<![\w.]){DAY}\.{MONTH}\.[0-9]{{4}}(?!\w)"),
 )
-# Kazakh also allows month in the genitive followed by the ordinal day.
-KK_MONTH_FIRST = re.compile(
-    rf"(?<!\w)(?:қаңтардың|ақпанның|наурыздың|сәуірдің|мамырдың|маусымның|"
-    rf"шілденің|тамыздың|қыркүйектің|қазанның|қарашаның|желтоқсанның)"
-    rf"[^\S\r\n]+{DAY}-(?:і|ы|інде|ында|не|на)(?!\w)", re.IGNORECASE,
+YEAR_BEFORE = re.compile(r"(?<!\w)([0-9]{4})[^\S\r\n]+жылғы[^\S\r\n]+$", re.IGNORECASE)
+YEAR_AFTER = re.compile(
+    r"^[^\S\r\n]+([0-9]{4})(?:[^\S\r\n]+(?:года|г\.|жылы|жыл)(?!\w)|(?=$|[.,;:!?)]))",
+    re.IGNORECASE,
 )
+
+
+def local_date_matches(prompt):
+    for pattern in LOCAL_DATES:
+        yield from pattern.finditer(prompt)
 
 
 def local_date_mentions(prompt):
-    return sorted({m[0] for pattern in (*LOCAL_DATES, KK_MONTH_FIRST)
-                   for m in pattern.finditer(prompt)})
+    return sorted({m[0] for m in local_date_matches(prompt)})
+
+
+def local_date_conflicts(prompt, allowed_dates):
+    """Flag differing recognized date mentions, not their semantic role."""
+    expected = [tuple(map(int, value.split("-"))) for value in allowed_dates]
+    conflicts = set()
+    for match in local_date_matches(prompt):
+        parts = match.groupdict()
+        day = int(parts["day"])
+        month = (int(parts["month"]) if parts.get("month") else
+                 MONTH_FORMS[parts["month_word"].lower()])
+        start, end = match.span()
+        years = set()
+        if parts.get("year"):
+            years.add(int(parts["year"]))
+        else:
+            before = YEAR_BEFORE.search(prompt[:start])
+            after = YEAR_AFTER.match(prompt[end:])
+            if before:
+                years.add(int(before[1]))
+                start = before.start()
+            if after:
+                years.add(int(after[1]))
+                end += after.end()
+        # A missing year permits a match on month/day only. When a year
+        # appears, it must agree too. Do not infer a year from unrelated text.
+        if not any((em, ed) == (month, day) and (not years or years == {ey})
+                   for ey, em, ed in expected):
+            conflicts.add(prompt[start:end])
+    return sorted(conflicts)
 
 
 def read_rows(path):
@@ -78,8 +121,14 @@ def check(contracts, outputs):
         forbid_local_dates = row.get("forbid_local_dates", False)
         if not isinstance(forbid_local_dates, bool):
             raise ValueError(f"{key}: forbid_local_dates must be a boolean")
-        local_dates = local_date_mentions(prompt) if forbid_local_dates else []
+        check_local_conflicts = row.get("check_local_conflicts", False)
+        if not isinstance(check_local_conflicts, bool):
+            raise ValueError(f"{key}: check_local_conflicts must be a boolean")
         allowed_dates = set(ISO_DATE.findall(" ".join(required)))
+        if check_local_conflicts and (forbid_local_dates or not allowed_dates):
+            raise ValueError(f"{key}: check_local_conflicts needs an ISO requirement and no local-date ban")
+        local_dates = local_date_mentions(prompt) if forbid_local_dates else []
+        conflicts = local_date_conflicts(prompt, allowed_dates) if check_local_conflicts else []
         found_dates = set(ISO_DATE.findall(prompt))
         unexpected = sorted(found_dates - allowed_dates)
         missing = [
@@ -87,11 +136,12 @@ def check(contracts, outputs):
             if (value not in found_dates if ISO_DATE.fullmatch(value) else value not in prompt)
         ]
         by_language[language]["total"] += 1
-        if missing or unexpected or local_dates:
+        if missing or unexpected or local_dates or conflicts:
             failures.append({
                 "id": key, "language": language,
                 "missing_literals": missing, "unexpected_iso_dates": unexpected,
                 **({"unexpected_local_dates": local_dates} if forbid_local_dates else {}),
+                **({"conflicting_local_dates": conflicts} if check_local_conflicts else {}),
             })
         else:
             by_language[language]["passed"] += 1
