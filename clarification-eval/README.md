@@ -140,3 +140,29 @@ though each contains the correct ISO date. This is a conservative mention
 heuristic, not a semantic judge: it doesn't know which dates are instructions,
 examples, corrections or negated dates, and doesn't parse all formats or
 relative dates like tomorrow. Use human review for those cases.
+
+### Compare final prompts from a local model
+
+With a llama.cpp server listening on loopback, run both policies on the same
+briefs, weights and decoding:
+
+    python prompt_probe.py fixtures/prompt-briefs.jsonl capture-basic --policy basic
+    python prompt_probe.py fixtures/prompt-briefs.jsonl capture-retain --policy retain
+    python prompt_check.py fixtures/prompt-contracts.jsonl capture-basic/outputs.jsonl
+    python prompt_check.py fixtures/prompt-contracts.jsonl capture-retain/outputs.jsonl
+
+The capture reads only `id` and `brief`, sends the brief without an ID or
+scoring contract, and records valid prompts and errors separately. The second
+policy explicitly instructs the model to preserve dates and placeholders.
+Use the generated files only if both captures complete; never turn a request
+error into a blank prompt. The four synthetic briefs share one task template
+and represent the point after clarification or the decision to use a
+placeholder. This is not a multi-turn check, a benchmark of overall quality,
+or a run of the separate «Диалог» application.
+
+A Dec 19 offline smoke run with Qwen2.5-0.5B-Instruct Q4_K_M and llama.cpp
+b6500 returned four valid captures per policy. The literal/date checks passed
+3/4 with basic and 4/4 with retain (RU 1/2 → 2/2, KK 2/2 → 2/2). Basic dropped
+the Russian `[дата]` placeholder. Retain copied all four briefs verbatim:
+higher retention here **did not** mean better rewriting. This tiny synthetic
+run is evidence of that tradeoff, not a model ranking or a quality gain.
