@@ -166,3 +166,23 @@ b6500 returned four valid captures per policy. The literal/date checks passed
 the Russian `[дата]` placeholder. Retain copied all four briefs verbatim:
 higher retention here **did not** mean better rewriting. This tiny synthetic
 run is evidence of that tradeoff, not a model ranking or a quality gain.
+
+### Spot copied briefs without grading rewrite quality
+
+Add `--briefs` to report echo counts, case IDs and RU/KK breakdown:
+
+    python prompt_check.py fixtures/prompt-contracts.jsonl capture-retain/outputs.jsonl --briefs fixtures/prompt-briefs.jsonl
+
+An echo is an exact match after NFC normalization, whitespace folding and
+removal of one enclosing Markdown fence. This does not change the original
+text checked for dates/placeholders, pass counts or exit status. IDs must
+match across the three files. An already actionable brief may need no rewrite;
+a non-echo can still be wrong. In synthetic controls, a valid exhibition
+prompt and an incorrect concert prompt with the right date both pass the
+literal check and both count as non-echoes.
+
+For manual review, ask separately: (1) does the output request the intended
+artifact and topic? (2) does it give the next model a direct instruction,
+rather than describe the need for a prompt? (3) are all supplied constraints
+kept without inventing facts? Mark an unchanged actionable brief separately
+from an unchanged indirect brief. Do not use the echo count as a quality gate.

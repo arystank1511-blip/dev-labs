@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 
 ISO_DATE = re.compile(r"(?<!\w)[0-9]{4}-[0-9]{2}-[0-9]{2}(?!\w)")
 
@@ -98,13 +99,37 @@ def read_rows(path):
     return rows
 
 
-def check(contracts, outputs):
+OUTER_FENCE = re.compile(
+    r"(?P<fence>`{3,}|~{3,})[^`~\r\n]*\r?\n(?P<body>.*?)\r?\n(?P=fence)",
+    re.DOTALL,
+)
+
+
+def normalized_rewrite(text):
+    """Ignore one enclosing Markdown fence, whitespace and canonical Unicode form."""
+    text = unicodedata.normalize("NFC", text.strip())
+    match = OUTER_FENCE.fullmatch(text)
+    if match and not any(
+        line.lstrip().startswith(match["fence"]) for line in match["body"].splitlines()
+    ):
+        text = match["body"]
+    return " ".join(text.split())
+
+
+def check(contracts, outputs, briefs=None):
     if contracts.keys() != outputs.keys():
         raise ValueError(
             f"missing outputs: {sorted(contracts.keys() - outputs.keys())}; "
             f"unexpected outputs: {sorted(outputs.keys() - contracts.keys())}"
         )
     by_language = defaultdict(lambda: {"passed": 0, "total": 0})
+    if briefs is not None and contracts.keys() != briefs.keys():
+        raise ValueError(
+            f"missing briefs: {sorted(contracts.keys() - briefs.keys())}; "
+            f"unexpected briefs: {sorted(briefs.keys() - contracts.keys())}"
+        )
+    echo_by_language = defaultdict(lambda: {"echoes": 0, "total": 0})
+    echo_ids = []
     failures = []
     for key, row in contracts.items():
         language = row.get("language")
@@ -118,6 +143,15 @@ def check(contracts, outputs):
             raise ValueError(f"{key}: required must contain nonempty strings")
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError(f"{key}: prompt must be a nonempty string")
+        if briefs is not None:
+            brief = briefs[key].get("brief")
+            if not isinstance(brief, str) or not brief.strip():
+                raise ValueError(f"{key}: brief must be a nonempty string")
+            echo_by_language[language]["total"] += 1
+            normalized_brief = normalized_rewrite(brief)
+            if normalized_brief and normalized_brief == normalized_rewrite(prompt):
+                echo_ids.append(key)
+                echo_by_language[language]["echoes"] += 1
         forbid_local_dates = row.get("forbid_local_dates", False)
         if not isinstance(forbid_local_dates, bool):
             raise ValueError(f"{key}: forbid_local_dates must be a boolean")
@@ -148,6 +182,9 @@ def check(contracts, outputs):
     return {
         "passed": len(contracts) - len(failures), "total": len(contracts),
         "by_language": dict(by_language), "failures": failures,
+        **({"echo": {"count": len(echo_ids), "total": len(contracts),
+                     "by_language": dict(echo_by_language), "ids": sorted(echo_ids)}}
+           if briefs is not None else {}),
     }
 
 
@@ -155,9 +192,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("contracts", help="JSONL: id, language, required")
     parser.add_argument("outputs", help="JSONL: id, prompt")
+    parser.add_argument("--briefs", help="Optional JSONL: id, brief; enables echo diagnostics")
     args = parser.parse_args(argv)
     try:
-        report = check(read_rows(args.contracts), read_rows(args.outputs))
+        report = check(read_rows(args.contracts), read_rows(args.outputs),
+                       read_rows(args.briefs) if args.briefs is not None else None)
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
