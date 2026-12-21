@@ -186,3 +186,36 @@ artifact and topic? (2) does it give the next model a direct instruction,
 rather than describe the need for a prompt? (3) are all supplied constraints
 kept without inventing facts? Mark an unchanged actionable brief separately
 from an unchanged indirect brief. Do not use the echo count as a quality gate.
+
+### Review indirect and already-actionable briefs without policy labels
+
+The eight synthetic inputs pair indirect requests with direct instructions
+for the same task in Russian and Kazakh (math test notice, release note).
+Compare `retain` and `direct` using the same server, decoding and input order.
+The new arm only adds a clause: turn indirect briefs into direct instructions
+and leave already-actionable ones alone unless they need an edit.
+
+    python prompt_probe.py fixtures/review-briefs.jsonl capture-retain --policy retain
+    python prompt_probe.py fixtures/review-briefs.jsonl capture-direct --policy direct
+    python blind_review.py fixtures/review-contracts.jsonl fixtures/review-briefs.jsonl capture-retain/outputs.jsonl capture-direct/outputs.jsonl review-packet
+
+Share only `review-packet/review.jsonl` with a reviewer who has not seen the
+arm assignments; keep `key.jsonl` separate until scores are fixed. A/B position
+is seeded and balanced within each language. Rate each output independently:
+intended artifact/topic, direct actionability, and preservation of all supplied
+constraints without invented details. A copied but already actionable brief
+can pass; a concert prompt with the right date still fails intent. Both
+outputs can pass or both can fail. Report counts by language and brief form,
+not a quality ranking from eight examples. This does not score outputs
+automatically or call the separate «Диалог» app.
+
+A Dec 21 smoke run (Qwen2.5-0.5B-Instruct Q4_K_M, llama.cpp b6500)
+returned 8/8 valid captures per arm. Both passed the literal checks on 6/8
+(RU 2/4, KK 4/4). An assistant reviewed the label-hidden pairs before
+opening the key: intent 8/8 and actionability 6/8 for each arm; all three
+rubric checks passed on 4/8 for retain and 5/8 for direct. The only
+difference under this rubric was one already-direct Russian release brief:
+direct retained the URL-filter change and the instruction not to invent new
+features, which retain dropped. Actionability on indirect briefs stayed
+2/4 for both. This is one assistant rating of eight synthetic examples,
+not human validation or evidence of a general quality gain.

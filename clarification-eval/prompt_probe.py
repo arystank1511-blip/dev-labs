@@ -15,11 +15,17 @@ RETENTION = (
     "Do not replace a placeholder with an invented value."
 )
 
+DIRECT = (
+    " If the brief asks for a prompt indirectly, turn it into a direct instruction "
+    "to the next AI. If it is already a direct instruction, keep it unless an edit is needed."
+)
+
 
 def payload(brief, policy):
     return {
         "messages": [
-            {"role": "system", "content": SYSTEM + (RETENTION if policy == "retain" else "")},
+            {"role": "system", "content": SYSTEM + (RETENTION if policy in ("retain", "direct") else "")
+                        + (DIRECT if policy == "direct" else "")},
             {"role": "user", "content": brief},
         ],
         "temperature": 0,
@@ -69,7 +75,7 @@ def main():
     parser.add_argument("briefs", type=Path, help="JSONL with only id and brief")
     parser.add_argument("output", type=Path, help="New folder for captures and traces")
     parser.add_argument("--port", type=int, default=8080)
-    parser.add_argument("--policy", required=True, choices=("basic", "retain"))
+    parser.add_argument("--policy", required=True, choices=("basic", "retain", "direct"))
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port out of range")

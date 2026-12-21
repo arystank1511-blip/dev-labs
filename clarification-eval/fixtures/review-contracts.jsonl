@@ -1,0 +1,8 @@
+{"id": "r01-indirect", "language": "ru", "required": ["[дата]"], "forbid_local_dates": true}
+{"id": "r01-direct", "language": "ru", "required": ["[дата]"], "forbid_local_dates": true}
+{"id": "k01-indirect", "language": "kk", "required": ["[күн]"], "forbid_local_dates": true}
+{"id": "k01-direct", "language": "kk", "required": ["[күн]"], "forbid_local_dates": true}
+{"id": "r02-indirect", "language": "ru", "required": ["2027-02-03"], "check_local_conflicts": true}
+{"id": "r02-direct", "language": "ru", "required": ["2027-02-03"], "check_local_conflicts": true}
+{"id": "k02-indirect", "language": "kk", "required": ["2027-02-03"], "check_local_conflicts": true}
+{"id": "k02-direct", "language": "kk", "required": ["2027-02-03"], "check_local_conflicts": true}
