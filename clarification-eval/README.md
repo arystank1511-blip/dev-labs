@@ -219,3 +219,17 @@ direct retained the URL-filter change and the instruction not to invent new
 features, which retain dropped. Actionability on indirect briefs stayed
 2/4 for both. This is one assistant rating of eight synthetic examples,
 not human validation or evidence of a general quality gain.
+
+### Decode completed blind reviews
+
+After freezing ratings, save one JSONL row per review ID, for example:
+
+```json
+{"id":"review-001","A":{"intent":1,"actionability":0,"retention":1},"B":{"intent":1,"actionability":1,"retention":1}}
+```
+
+Run `python score_review.py review-packet/key.jsonl scores.jsonl`. It checks
+that every row is present exactly once, decodes A/B, counts each rubric
+dimension and all-pass results separately by language, and distinguishes
+both-good from both-bad pairs. It does not assign scores or turn an assistant
+review into a human evaluation.
