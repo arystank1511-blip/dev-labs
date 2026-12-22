@@ -21,3 +21,30 @@ or formatting matters; inspect the flagged IDs before removing data.
 
 Additional tools document their input and limitations in their module
 docstrings; use `python <module>.py --help` for usage.
+
+## Toolkit index
+
+| Utility | Input | Output |
+| --- | --- | --- |
+| `retrieval_metrics.py` | JSONL query IDs, gold IDs, rank order | hit, recall, MRR, nDCG |
+| `threshold_report.py` | CSV scores and binary labels | confusion counts, precision/recall/F1 |
+| `calibration_report.py` | CSV probabilities and labels | Brier, ECE, reliability bins |
+| `latency_report.py` | CSV operations, durations and status | latency percentiles and failure rates |
+| `usage_budget.py` | CSV token counts, explicit rate JSON | cost estimate by model |
+| `group_split.py` | CSV record and group IDs | seeded train/test assignments |
+| `categorical_drift.py` | two CSV category samples | total variation and new categories |
+| `annotation_agreement.py` | CSV paired labels | raw agreement, kappa, confusion |
+| `paired_bootstrap.py` | CSV paired scores | mean delta and descriptive interval |
+| `jsonl_contract.py` | JSONL and small typed schema | field-level validation findings |
+| `experiment_manifest.py` | local root and explicit file paths | byte counts and SHA-256 |
+| `evidence_coverage.py` | JSONL fact/evidence IDs | any-fact and all-facts coverage |
+| `metrics_dashboard.py` | JSON object of named numbers | standalone HTML report |
+
+For a quick dashboard try saving `{"Hit@3":0.8,"Recall":0.6,"Queries":15}`
+as `metrics.json`, then run:
+
+    python metrics_dashboard.py metrics.json dashboard.html
+
+Open the generated file in a browser. Values are provided as numeric data,
+not inferred scores, percentages or confidence judgments. The report
+uses no external assets, scripts or services.
