@@ -1,8 +1,9 @@
 """Render an offline HTML dashboard from named metrics in a JSON object.
 
 Example input {"Retrieval hit@3":0.8,"Recall@3":0.6,"Requests":15}.
-Only finite nonnegative numbers are accepted; no external scripts or
-network calls. Number values are shown verbatim, without guessed units.
+Accepts finite nonnegative numbers as before, or rate objects with integer
+numerator and denominator (0/0 is not measured, not zero). No external scripts
+or network calls; original flat numeric values retain their presentation.
 """
 import argparse
 import html
@@ -11,15 +12,32 @@ import math
 from pathlib import Path
 
 
+def rate_text(obj):
+    if set(obj) != {"numerator", "denominator"}:
+        raise ValueError("rate needs numerator and denominator")
+    n, d = obj["numerator"], obj["denominator"]
+    if type(n) is not int or type(d) is not int or not 0 <= n <= d:
+        raise ValueError("invalid rate counts")
+    if not d:
+        return "Not measured", "0 eligible cases"
+    return f"{n/d:.1%}", f"{n} / {d} cases"
+
+
 def render(metrics):
     if not isinstance(metrics,dict) or not metrics:
         raise ValueError("nonempty object of numeric metrics required")
     cards=[]
     for name,value in metrics.items():
-        if (not isinstance(name,str) or not name.strip() or type(value) not in (int,float)
-                or (isinstance(value,float) and not math.isfinite(value)) or value<0):
-            raise ValueError("name and finite nonnegative numeric value required")
-        cards.append("<div class='card'><dt>"+html.escape(name)+"</dt><dd>"+html.escape(str(value))+"</dd></div>")
+        if not isinstance(name,str) or not name.strip():
+            raise ValueError("nonempty metric name required")
+        if isinstance(value,dict):
+            display, support = rate_text(value)
+            detail = "<small>"+html.escape(support)+"</small>"
+        elif type(value) in (int,float) and (type(value) is int or math.isfinite(value)) and value>=0:
+            display, detail = str(value), ""
+        else:
+            raise ValueError("finite nonnegative numeric value or rate counts required")
+        cards.append("<div class='card'><dt>"+html.escape(name)+"</dt><dd>"+html.escape(display)+detail+"</dd></div>")
     return """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,6 +50,7 @@ p{color:#afc5d1;line-height:1.5}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;margin-top:2rem}
 .card{padding:1.3rem;border:1px solid #33505c;border-radius:1rem;background:#192c35;overflow-wrap:anywhere}
 dt{color:#b7cdd5;font-size:1rem}dd{margin:.75rem 0 0;font-size:clamp(1.6rem,4vw,2rem);font-weight:650;color:#b2f5d3;font-variant-numeric:tabular-nums}
+small{display:block;font-size:.85rem;font-weight:400;color:#afc5d1;margin-top:.4rem}
 </style></head><body><main><h1>Evaluation snapshot</h1>
 <p>Values from the supplied offline metrics file. No automatic quality claim or inferred units.</p><dl>"""+ "".join(cards)+"</dl></main></body></html>\n"
 
