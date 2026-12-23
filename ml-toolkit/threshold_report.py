@@ -10,7 +10,9 @@ import json
 import math
 
 
-def evaluate(rows, thresholds):
+def evaluate(rows, thresholds, costs=None):
+    if costs is not None and (len(costs)!=2 or any(not math.isfinite(c) or c<0 for c in costs)):
+        raise ValueError("false-positive and false-negative costs must be finite and nonnegative")
     data = []
     for row in rows:
         score, label = float(row["score"]), row["label"]
@@ -28,7 +30,8 @@ def evaluate(rows, thresholds):
         ratio = lambda num, den: num / den if den else None
         report.append(dict(threshold=t, tp=tp, fp=fp, fn=fn, tn=tn,
                            precision=ratio(tp, tp + fp), recall=ratio(tp, tp + fn),
-                           f1=ratio(2 * tp, 2 * tp + fp + fn)))
+                           f1=ratio(2 * tp, 2 * tp + fp + fn),
+                           **({"weighted_error_cost":fp*costs[0]+fn*costs[1]} if costs is not None else {})))
     return report
 
 
@@ -36,10 +39,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("csv")
     p.add_argument("--thresholds", nargs="+", type=float, required=True)
+    p.add_argument("--costs",type=float,nargs=2,metavar=("FP","FN"),help="Optional costs in a common unit; do not tune on holdout data")
     args = p.parse_args()
     try:
         with open(args.csv, encoding="utf-8", newline="") as f:
-            report = evaluate(csv.DictReader(f), args.thresholds)
+            report = evaluate(csv.DictReader(f), args.thresholds,args.costs)
     except (OSError, ValueError, KeyError, TypeError) as e:
         p.exit(2, f"{e}\n")
     print(json.dumps(report, indent=2))

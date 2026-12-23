@@ -14,3 +14,10 @@ class ThresholdTest(unittest.TestCase):
     def test_invalid_score(self):
         with self.assertRaises(ValueError):
             evaluate([dict(score="nan", label="1")], [.5])
+
+    def test_cost_tradeoff(self):
+        rows=[dict(score=s,label=l) for s,l in [(".9","1"),(".5","0"),(".4","1")]]
+        lo,hi=evaluate(rows,[.4,.8],costs=(1,10))
+        self.assertEqual((lo["weighted_error_cost"],hi["weighted_error_cost"]),(1,10))
+        with self.assertRaises(ValueError):
+            evaluate(rows,[.4],costs=(-1,1))
