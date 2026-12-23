@@ -1,0 +1,4 @@
+{"id":"ru-1","language":"ru","facts":{"date":["d1"],"room":["r1"]},"ranked":["d1","x","r1"]}
+{"id":"kk-1","language":"kk","facts":{"date":["d2"],"room":["r2"]},"ranked":["x","r2","y"]}
+{"id":"ru-2","language":"ru","facts":{"cost":["c3"],"limit":["l3"]},"ranked":["x","y","z"]}
+{"id":"kk-2","language":"kk","facts":{"cost":["b4"],"limit":["b4"]},"ranked":["b4","x","y"]}
