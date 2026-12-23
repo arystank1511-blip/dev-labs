@@ -32,17 +32,48 @@ def evaluate(rows):
     return result
 
 
+def gate(report, limits):
+    if not isinstance(limits,dict) or not limits:
+        raise ValueError("limits must be a nonempty operation mapping")
+    failures=[]
+    for op, rule in sorted(limits.items()):
+        if not isinstance(rule,dict) or set(rule)!={"max_p95_ms","max_failure_rate","min_success"}:
+            raise ValueError("each operation needs max_p95_ms, max_failure_rate, min_success")
+        p95,errors,minimum=(rule[k] for k in ("max_p95_ms","max_failure_rate","min_success"))
+        if (type(p95) not in (float,int) or not math.isfinite(p95) or p95<0
+                or type(errors) not in (float,int) or not 0<=errors<=1
+                or type(minimum) is not int or minimum<1):
+            raise ValueError("invalid SLO limit")
+        row=report.get(op)
+        if row is None:
+            failures.append(dict(operation=op,reason="missing operation"))
+            continue
+        if row["successful"]<minimum:
+            failures.append(dict(operation=op,reason="insufficient successes"))
+        if row["p95_ms"] is not None and row["p95_ms"]>p95:
+            failures.append(dict(operation=op,reason="p95 exceeded"))
+        if row["failure_rate"]>errors:
+            failures.append(dict(operation=op,reason="failure rate exceeded"))
+    return failures
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("csv")
+    p.add_argument("--limits",help="Optional JSON SLO limits keyed by operation")
     args = p.parse_args()
     try:
         with open(args.csv, encoding="utf-8", newline="") as f:
             report = evaluate(csv.DictReader(f))
+        failures=None
+        if args.limits:
+            with open(args.limits,encoding="utf-8") as f:
+                failures=gate(report,json.load(f))
     except (OSError, ValueError, KeyError, TypeError) as e:
         p.exit(2, f"{e}\n")
-    print(json.dumps(report, indent=2))
+    print(json.dumps(report if failures is None else {"operations":report,"failures":failures}, indent=2))
+    return int(bool(failures))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
