@@ -20,12 +20,20 @@ DIRECT = (
     "to the next AI. If it is already a direct instruction, keep it unless an edit is needed."
 )
 
+EXAMPLES = (
+    " Example (Russian): input: Мне нужен промпт, чтобы ИИ написал план встречи. "
+    "Сохрани [место]. Output prompt: Напиши план встречи. Сохрани [место]. "
+    "Example (Kazakh): input: Жиналыс жоспарын жазатын ИИ-ға промпт керек. "
+    "[орын] белгісін сақта. Output prompt: Жиналыс жоспарын жаз. [орын] белгісін сақта."
+)
+
 
 def payload(brief, policy):
     return {
         "messages": [
-            {"role": "system", "content": SYSTEM + (RETENTION if policy in ("retain", "direct") else "")
-                        + (DIRECT if policy == "direct" else "")},
+            {"role": "system", "content": SYSTEM + (RETENTION if policy in ("retain", "direct", "example") else "")
+                        + (DIRECT if policy in ("direct","example") else "")
+                        + (EXAMPLES if policy == "example" else "")},
             {"role": "user", "content": brief},
         ],
         "temperature": 0,
@@ -75,7 +83,7 @@ def main():
     parser.add_argument("briefs", type=Path, help="JSONL with only id and brief")
     parser.add_argument("output", type=Path, help="New folder for captures and traces")
     parser.add_argument("--port", type=int, default=8080)
-    parser.add_argument("--policy", required=True, choices=("basic", "retain", "direct"))
+    parser.add_argument("--policy", required=True, choices=("basic", "retain", "direct", "example"))
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port out of range")

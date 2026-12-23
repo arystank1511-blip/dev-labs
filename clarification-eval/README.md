@@ -233,3 +233,25 @@ that every row is present exactly once, decodes A/B, counts each rubric
 dimension and all-pass results separately by language, and distinguishes
 both-good from both-bad pairs. It does not assign scores or turn an assistant
 review into a human evaluation.
+
+### Test a matched pair of rewriting examples
+
+The `example` arm adds only a Russian/Kazakh pair of worked examples about
+a meeting agenda (not the evaluated tasks). Compare it to `direct` with the
+same model, decoding, and `fixtures/review-briefs.jsonl`:
+
+    python prompt_probe.py fixtures/review-briefs.jsonl capture-direct --policy direct
+    python prompt_probe.py fixtures/review-briefs.jsonl capture-example --policy example
+    python blind_review.py fixtures/review-contracts.jsonl fixtures/review-briefs.jsonl capture-direct/outputs.jsonl capture-example/outputs.jsonl review-named --arms direct example
+    python score_review.py review-named/key.jsonl scores.jsonl --arms direct example
+
+The last two commands are valid only for complete captures and fixed scores.
+The reviewer gets only the sheet, not the policy labels or key. Named arms
+also work with the original retain/direct defaults.
+
+Dec 23 offline smoke run using Qwen2.5-0.5B-Instruct Q4_K_M and llama.cpp
+b6500: direct returned 8/8 valid JSON responses, example 7/8. One Kazakh
+indirect task produced a repetitive unterminated JSON string. The trace
+retains that error; the blind-review command correctly refuses the incomplete
+capture. This is a failed complete-pair comparison, not evidence of a gain
+in semantic rewrite quality. Do not drop the failed row to inflate scores.

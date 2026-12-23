@@ -31,3 +31,9 @@ class ScoreReviewTest(unittest.TestCase):
         row = dict(case_id="p", language="ru", A="direct", B="retain")
         with self.assertRaises(ValueError):
             summarize({"a": row, "b": row}, {k: dict(A=score(1), B=score(1)) for k in "ab"})
+
+    def test_new_arm_labels(self):
+        row=dict(case_id="p",language="kk",A="direct",B="example")
+        r=summarize({"a":row},{"a":dict(A=score(0),B=score(1))},("direct","example"))
+        self.assertEqual(r["kk"]["example_only"],1)
+        self.assertEqual(r["overall"]["example"]["all_pass"],1)
