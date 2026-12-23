@@ -48,3 +48,13 @@ as `metrics.json`, then run:
 Open the generated file in a browser. Values are provided as numeric data,
 not inferred scores, percentages or confidence judgments. The report
 uses no external assets, scripts or services.
+
+## End-to-end retrieval report
+
+`python retrieval_demo.py fixtures/retrieval-ru-kk.jsonl demo-output`
+
+This one-command offline demo creates JSON and a portable HTML dashboard in a
+new folder. The dataset contains four fictional RU/KK questions, with shared
+and partial evidence alternatives. Expected Hit@1 2/4, Hit@3 3/4,
+all-facts@3 2/4 and mean fact coverage 62.5%. Language breakdown counts each
+case once. These are synthetic acceptance checks, not a real model run.
