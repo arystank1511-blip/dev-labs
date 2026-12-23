@@ -12,6 +12,23 @@ TYPES = {"string": str, "integer": int, "number": (int, float), "boolean": bool,
          "array": list, "object": dict, "null": type(None)}
 
 
+class DuplicateKey(ValueError):
+    pass
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateKey("duplicate object key")
+        result[key] = value
+    return result
+
+
+def reject_constant(_):
+    raise ValueError("nonstandard JSON constant")
+
+
 def verify(lines, schema, no_extra=False):
     if (not isinstance(schema, dict) or not schema or
             any(not isinstance(kind, str) or kind not in TYPES for kind in schema.values())):
@@ -22,7 +39,12 @@ def verify(lines, schema, no_extra=False):
             continue
         total += 1
         try:
-            row = json.loads(line, parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
+            row = json.loads(line, object_pairs_hook=unique_object,
+                             parse_constant=reject_constant)
+        except DuplicateKey:
+            errors.append({"line": number, "problem": "duplicate object key"})
+            invalid += 1
+            continue
         except ValueError:
             errors.append({"line": number, "problem": "invalid JSON"})
             invalid += 1
@@ -52,7 +74,8 @@ def main():
     args = p.parse_args()
     try:
         with open(args.jsonl, encoding="utf-8") as f, open(args.schema, encoding="utf-8") as s:
-            report = verify(f, json.load(s), args.no_extra)
+            report = verify(f, json.load(s, object_pairs_hook=unique_object,
+                                              parse_constant=reject_constant), args.no_extra)
     except (OSError, ValueError) as e:
         p.exit(2, f"{e}\n")
     print(json.dumps(report, indent=2))
