@@ -15,3 +15,11 @@ class BootstrapTest(unittest.TestCase):
         self.assertEqual(r["mean_delta"],0)
         self.assertLess(r["lower_95"],0)
         self.assertGreater(r["upper_95"],0)
+
+    def test_cluster_resampling_preserves_correlated_cases(self):
+        rows=[dict(id=str(i),baseline="0",candidate="1" if i<5 else "-1",
+                   language_pair="a" if i<5 else "b") for i in range(10)]
+        r=estimate(rows,1000,42,"language_pair")
+        self.assertEqual((r["clusters"],r["lower_95"],r["upper_95"]),(2,-1,1))
+        with self.assertRaises(ValueError):
+            estimate(rows[:5],100,42,"language_pair")
