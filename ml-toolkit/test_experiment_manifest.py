@@ -2,7 +2,7 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
-from experiment_manifest import manifest
+from experiment_manifest import manifest,compare
 
 
 class ManifestTest(unittest.TestCase):
@@ -21,3 +21,17 @@ class ManifestTest(unittest.TestCase):
                 manifest(d,["../x"])
             with self.assertRaises(ValueError):
                 manifest(d,["."])
+
+    def test_compare_added_removed_changed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            for name in ("a","b","c"):
+                (p/name).write_text(name)
+            before=manifest(d,["a","b"])
+            (p/"a").write_text("changed")
+            after=manifest(d,["a","c"])
+            self.assertEqual(compare(after,before),dict(added=["c"],removed=["b"],changed=["a"]))
+
+    def test_invalid_manifest_rejected(self):
+        with self.assertRaises(ValueError):
+            compare({"files":{}},None)
