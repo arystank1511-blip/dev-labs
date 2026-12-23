@@ -16,3 +16,14 @@ class GroupSplitTest(unittest.TestCase):
         self.assertEqual(r["test_rows"], 1)
         with self.assertRaises(ValueError):
             assign([dict(id="x", group="only")], .2, 1)
+
+    def test_exact_finds_reachable_target_and_never_splits_groups(self):
+        rows=[dict(id=f"{g}:{i}",group=g) for g,n in (("a",6),("b",4),("c",4)) for i in range(n)]
+        r=assign(rows,8/14,42,"exact")
+        self.assertEqual(r["test_rows"],8)
+        self.assertEqual({x["id"].split(":")[0] for x in r["assignments"] if x["split"]=="train"},{"a"})
+
+    def test_exact_rejects_large_search(self):
+        rows=[dict(id=str(i),group=str(i)) for i in range(1500)]
+        with self.assertRaisesRegex(ValueError,"too large"):
+            assign(rows,.2,42,"exact")
