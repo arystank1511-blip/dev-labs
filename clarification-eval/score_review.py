@@ -9,25 +9,27 @@ from collections import defaultdict
 import json
 
 from prompt_check import read_rows
+from blind_review import validate_arms
 
 CRITERIA = ("intent", "actionability", "retention")
 ARMS = ("retain", "direct")
 
 
-def summarize(key, scores):
+def summarize(key, scores, arms=ARMS):
+    arms=validate_arms(arms)
     if key.keys() != scores.keys():
         raise ValueError("score IDs must exactly match key IDs")
     if not key:
         raise ValueError("empty review")
     groups = defaultdict(lambda: {
-        "pairs": 0, "both_good": 0, "both_bad": 0, "retain_only": 0, "direct_only": 0,
-        **{arm: {criterion: 0 for criterion in (*CRITERIA, "all_pass")} for arm in ARMS}
+        "pairs": 0, "both_good": 0, "both_bad": 0, f"{arms[0]}_only":0, f"{arms[1]}_only":0,
+        **{arm: {criterion: 0 for criterion in (*CRITERIA, "all_pass")} for arm in arms}
     })
     seen = set()
     for row_id, mapping in key.items():
         language = mapping.get("language")
         case_id = mapping.get("case_id")
-        if (language not in ("ru", "kk") or not ((mapping.get("A"), mapping.get("B")) in (ARMS, ARMS[::-1]))
+        if (language not in ("ru", "kk") or not ((mapping.get("A"), mapping.get("B")) in (arms, arms[::-1]))
                 or not isinstance(case_id, str) or not case_id or case_id in seen):
             raise ValueError(f"{row_id}: invalid key")
         seen.add(case_id)
@@ -41,12 +43,12 @@ def summarize(key, scores):
         for group in ("overall", language):
             data = groups[group]
             data["pairs"] += 1
-            for arm in ARMS:
+            for arm in arms:
                 for criterion, value in decoded[arm].items():
                     data[arm][criterion] += value
-            a, b = (decoded[arm]["all_pass"] for arm in ARMS)
+            a, b = (decoded[arm]["all_pass"] for arm in arms)
             outcome = {(1, 1): "both_good", (0, 0): "both_bad",
-                       (1, 0): "retain_only", (0, 1): "direct_only"}[a, b]
+                       (1, 0): f"{arms[0]}_only", (0, 1): f"{arms[1]}_only"}[a, b]
             data[outcome] += 1
     return dict(groups)
 
@@ -55,9 +57,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("key")
     p.add_argument("scores")
+    p.add_argument("--arms",nargs=2,default=ARMS,help="Two labels recorded in the hidden key")
     args = p.parse_args()
     try:
-        report = summarize(read_rows(args.key), read_rows(args.scores))
+        report = summarize(read_rows(args.key), read_rows(args.scores),args.arms)
     except (OSError, ValueError) as e:
         p.exit(2, f"{e}\n")
     print(json.dumps(report, indent=2))

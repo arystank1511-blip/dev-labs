@@ -4,7 +4,7 @@ import unittest
 
 from blind_review import build
 from prompt_check import read_rows
-from prompt_probe import DIRECT, payload
+from prompt_probe import DIRECT, EXAMPLES, payload
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
@@ -39,6 +39,16 @@ class BlindReviewTest(unittest.TestCase):
         retain, direct = payload("Тест", "retain"), payload("Тест", "direct")
         retain["messages"][0]["content"] += DIRECT
         self.assertEqual(retain, direct)
+
+    def test_named_arms_and_example_only_clause(self):
+        direct,example=payload("Тест","direct"),payload("Тест","example")
+        direct["messages"][0]["content"]+=EXAMPLES
+        self.assertEqual(direct,example)
+        sheet,key=build(self.contracts,self.briefs,self.retain,self.direct,42,("direct","example"))
+        self.assertTrue(all({r["A"],r["B"]}=={"direct","example"} for r in key))
+        self.assertTrue(all(set(r)=={"id","brief","A","B"} for r in sheet))
+        with self.assertRaises(ValueError):
+            build(self.contracts,self.briefs,self.retain,self.direct,42,("pairs","example"))
 
 
 if __name__ == "__main__":
