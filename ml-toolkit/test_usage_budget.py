@@ -14,3 +14,12 @@ class UsageTest(unittest.TestCase):
     def test_missing_rate_rejected(self):
         with self.assertRaises(ValueError):
             evaluate([dict(model="x", input_tokens="10", output_tokens="0")], {})
+
+    def test_cached_tokens_not_double_counted(self):
+        rows=[dict(model="m",input_tokens="1000000",output_tokens="1000000",cached_input_tokens="500000")]
+        rates={"m":{"input_per_million":"2","output_per_million":"3","cached_input_per_million":".5"}}
+        r=evaluate(rows,rates)
+        self.assertEqual(Decimal(r["estimated_total"]),Decimal("4.25"))
+        rows[0]["cached_input_tokens"]="2000000"
+        with self.assertRaises(ValueError):
+            evaluate(rows,rates)
