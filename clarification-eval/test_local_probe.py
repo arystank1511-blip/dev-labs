@@ -5,7 +5,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from local_probe import BASE_POLICY, DECISION_RULE, load_prompts, run
+from local_probe import BASE_POLICY, DECISION_RULE, load_prompts, run, extract_completion
 
 
 class LocalProbeTests(unittest.TestCase):
@@ -54,3 +54,22 @@ class LocalProbeTests(unittest.TestCase):
             path.write_text('{"id":"a","brief":"task"}\n' * 2)
             with self.assertRaisesRegex(ValueError, "unique"):
                 load_prompts(path)
+
+    def test_finish_reason_and_usage_kept_even_on_invalid_content(self):
+        body={"choices":[{"message":{"content":'{"slots":['},"finish_reason":"length"}],
+              "usage":{"prompt_tokens":9,"completion_tokens":128,"total_tokens":137,"other":13}}
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
+            out=Path(d)/"capture"
+            self.assertEqual(run([("a","brief")],out,8080,"original",
+                                 lambda *_:extract_completion(body)),2)
+            trace=json.loads((out/"trace.jsonl").read_text())
+            self.assertEqual(trace["finish_reason"],"length")
+            self.assertEqual(trace["usage"],{"prompt_tokens":9,"completion_tokens":128,"total_tokens":137})
+            self.assertIn("error",trace)
+            self.assertEqual((out/"predictions.jsonl").read_text(),"")
+
+    def test_absent_usage_is_not_zero(self):
+        body={"choices":[{"message":{"content":'{"slots":[]}'}}]}
+        item=extract_completion(body)
+        self.assertIsNone(item.finish_reason)
+        self.assertIsNone(item.usage)

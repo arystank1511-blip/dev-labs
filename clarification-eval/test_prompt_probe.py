@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from local_probe import load_prompts
+from local_probe import load_prompts, Completion
 from prompt_check import read_rows
 from prompt_probe import parse, payload, run
 
@@ -49,6 +49,26 @@ class PromptProbeTest(unittest.TestCase):
     def test_rejects_extra_keys(self):
         with self.assertRaisesRegex(ValueError, "one prompt key"):
             parse(json.dumps({"prompt": "test", "id": "p01"}))
+
+    def test_cap_is_explicit_and_only_payload_change(self):
+        a,b=payload("text","direct"),payload("text","direct",384)
+        self.assertEqual(a["max_tokens"],256)
+        self.assertEqual(b["max_tokens"],384)
+        self.assertEqual({k:v for k,v in a.items() if k!="max_tokens"},{k:v for k,v in b.items() if k!="max_tokens"})
+        with self.assertRaises(ValueError):
+            payload("text","direct",0)
+
+    def test_length_and_stop_are_recorded_without_hiding_bad_json(self):
+        replies=iter([Completion('{"prompt":"ok"}',"stop",{"completion_tokens":4}),
+                      Completion('{"prompt":"unfinished',"length",{"completion_tokens":256})])
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"capture"
+            self.assertEqual(run([("a","x"),("b","x")],out,8080,"direct",lambda *_:next(replies)),2)
+            trace=read_rows(out/"trace.jsonl")
+            self.assertEqual(trace["a"]["finish_reason"],"stop")
+            self.assertEqual(trace["b"]["finish_reason"],"length")
+            self.assertEqual(trace["b"]["usage"]["completion_tokens"],256)
+            self.assertIn("error",trace["b"])
 
 
 if __name__ == "__main__":
