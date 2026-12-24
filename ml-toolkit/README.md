@@ -58,3 +58,12 @@ new folder. The dataset contains four fictional RU/KK questions, with shared
 and partial evidence alternatives. Expected Hit@1 2/4, Hit@3 3/4,
 all-facts@3 2/4 and mean fact coverage 62.5%. Language breakdown counts each
 case once. These are synthetic acceptance checks, not a real model run.
+
+To compare saved candidate cutoffs rather than re-running a model:
+
+    python retrieval_cutoffs.py fixtures/retrieval-ru-kk.jsonl sweep-output --ks 1 2 3
+
+The synthetic fixture has hit counts 2, 3, 3 and complete fact counts 1, 1, 2
+out of four at k=1,2,3. The third result completes ru-1 without adding a hit.
+Both JSON and the HTML dashboard use explicit denominators; the report also
+identifies queries whose saved candidate list is shorter than the cutoff.
