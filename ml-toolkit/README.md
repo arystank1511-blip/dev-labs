@@ -67,3 +67,20 @@ The synthetic fixture has hit counts 2, 3, 3 and complete fact counts 1, 1, 2
 out of four at k=1,2,3. The third result completes ru-1 without adding a hit.
 Both JSON and the HTML dashboard use explicit denominators; the report also
 identifies queries whose saved candidate list is shorter than the cutoff.
+
+## Offline lexical baseline
+
+    python lexical_benchmark.py fixtures/lexical/corpus.jsonl fixtures/lexical/queries.jsonl fixtures/lexical/gold.jsonl lexical-output
+
+The benchmark runs BM25 before joining the separate relevance labels and
+writes rankings, metrics JSON and HTML. On the four fictional RU/KK queries
+the exact lexical requests both hit; the two paraphrases both miss, so
+Hit@3 and Recall@3 are 2/4. This is a designed demonstration of a lexical
+baseline's limitation, not a real-domain quality estimate.
+
+Additional utilities: `text_chunks.py` preserves Unicode source offsets;
+`rank_fusion.py` combines aligned rankings; `ranking_join.py` checks query
+coverage; `graded_retrieval.py` compares graded rankings; `csv_profile.py`
+reports missingness; `duplicate_groups.py` and `stratified_split.py` support
+data preparation; `slice_metrics.py` and `paired_sign_test.py` aid evaluation.
+Use each CLI with `--help` for input contracts.
