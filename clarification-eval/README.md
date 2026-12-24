@@ -255,3 +255,23 @@ indirect task produced a repetitive unterminated JSON string. The trace
 retains that error; the blind-review command correctly refuses the incomplete
 capture. This is a failed complete-pair comparison, not evidence of a gain
 in semantic rewrite quality. Do not drop the failed row to inflate scores.
+
+### Capture transport diagnostics before changing prompt policy
+
+Both loopback probes now retain `finish_reason` and the reported token counts
+in each trace, including errors; absent metadata is null, not zero. The
+final-prompt probe accepts `--max-tokens` (default 256). Change the cap in
+both arms and keep the original captures, rather than excluding failures.
+
+Dec 24 replay on the same eight cases, Qwen2.5-0.5B-Instruct Q4_K_M,
+llama.cpp b6500, direct vs example, fixed decoding and seed:
+
+| Completion cap | Direct valid | Example valid | Example invalid case |
+| --- | --- | --- | --- |
+| 256 | 8/8 | 7/8 | k01-indirect: finish_reason=length, 256 completion tokens |
+| 384 | 8/8 | 7/8 | k01-indirect: finish_reason=length, 384 completion tokens |
+
+Both failures were unterminated repetitive JSON; all other calls had
+finish_reason=stop. The extra cap did not resolve this sample. It confirms the
+reported stopping condition, not why the model became repetitive or a general
+quality effect. We do not score seven survivors as a complete comparison.

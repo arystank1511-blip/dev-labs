@@ -1,5 +1,6 @@
 """Capture comparable clarification predictions from a loopback llama.cpp server."""
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import urllib.request
@@ -75,12 +76,38 @@ def parse(raw):
     return list(dict.fromkeys(slots))
 
 
+@dataclass(frozen=True)
+class Completion:
+    content: object
+    finish_reason: str | None = None
+    usage: dict | None = None
+
+
+def extract_completion(body):
+    choice = body["choices"][0]
+    reason = choice.get("finish_reason")
+    counts = body.get("usage")
+    usage = None
+    if isinstance(counts, dict):
+        usage = {key: counts[key] for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                 if type(counts.get(key)) is int and counts[key]>=0}
+    return Completion(choice["message"].get("content"),
+                      reason if isinstance(reason,str) else None,usage)
+
+
+def record_completion(value, record):
+    # Bare strings remain a supported adapter for offline test doubles.
+    item = value if isinstance(value,Completion) else Completion(value)
+    record.update(response=item.content,finish_reason=item.finish_reason,usage=item.usage)
+    return item.content
+
+
 def request(port, data):
     url = f"http://127.0.0.1:{port}/v1/chat/completions"
     req = urllib.request.Request(url, json.dumps(data, ensure_ascii=False).encode(),
                                  {"Content-Type": "application/json"})
     with OPENER.open(req, timeout=60) as response:
-        return json.load(response)["choices"][0]["message"]["content"]
+        return extract_completion(json.load(response))
 
 
 def run(prompts, out, port, policy, call=request):
@@ -92,8 +119,7 @@ def run(prompts, out, port, policy, call=request):
         for key, brief in prompts:
             record = {"id": key}
             try:
-                raw = call(port, payload(brief, policy))
-                record["response"] = raw
+                raw = record_completion(call(port, payload(brief, policy)), record)
                 slots = parse(raw)
                 print(json.dumps({"id": key, "predicted": slots}), file=predictions, flush=True)
             except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
