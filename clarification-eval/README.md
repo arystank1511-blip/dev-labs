@@ -275,3 +275,12 @@ Both failures were unterminated repetitive JSON; all other calls had
 finish_reason=stop. The extra cap did not resolve this sample. It confirms the
 reported stopping condition, not why the model became repetitive or a general
 quality effect. We do not score seven survivors as a complete comparison.
+
+To summarize reliability without copying raw model responses:
+
+    python trace_summary.py fixtures/review-briefs.jsonl capture-example/trace.jsonl
+
+The utility requires every requested case, including failures, and reports
+request vs response errors, finish reasons, and token totals with the number
+of observations per field. Old traces without metadata remain supported;
+missing usage is not counted as zero.
