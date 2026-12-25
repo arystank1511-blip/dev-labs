@@ -1,0 +1,8 @@
+{"id":"ru-exact","text":"Школьная выставка","language":"ru","kind":"exact","group":"ru-exhibition"}
+{"id":"kk-exact","text":"Математика сынама тест","language":"kk","kind":"exact","group":"kk-math"}
+{"id":"ru-paraphrase","text":"Когда состоится презентация ученических работ?","language":"ru","kind":"paraphrase","group":"ru-exhibition"}
+{"id":"kk-paraphrase","text":"Оқушы қай жерде сынақ тапсырады?","language":"kk","kind":"paraphrase","group":"kk-math"}
+{"id":"ru-morphology","text":"Где проводят выставку?","language":"ru","kind":"morphology","group":"ru-exhibition"}
+{"id":"kk-morphology","text":"Сынама тестіге қайда барамыз?","language":"kk","kind":"morphology","group":"kk-math"}
+{"id":"ru-price","text":"Сколько стоит билет на школьную выставку?","language":"ru","kind":"unsupported","group":"ru-price"}
+{"id":"kk-price","text":"Сынама тест қанша тұрады?","language":"kk","kind":"unsupported","group":"kk-price"}
