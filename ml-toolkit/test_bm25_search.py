@@ -1,5 +1,5 @@
 import unittest
-from bm25_search import search
+from bm25_search import search,chargrams
 
 
 class BM25Test(unittest.TestCase):
@@ -14,3 +14,13 @@ class BM25Test(unittest.TestCase):
         self.assertEqual(search(corpus,[dict(id="q",text="same")],2)[0]["ranked"],["a","b"])
         with self.assertRaises(ValueError):
             search(corpus+corpus,[dict(id="q",text="same")],2)
+
+    def test_character_mode_morphology(self):
+        corpus=[dict(id="x",text="Выставка рисунков"),dict(id="k",text="Сынама тест өтеді")]
+        queries=[dict(id="a",text="выставку"),dict(id="b",text="тестіге")]
+        self.assertEqual([r["ranked"] for r in search(corpus,queries,1)],[[],[]])
+        self.assertEqual([r["ranked"] for r in search(corpus,queries,1,mode="char3")],[["x"],["k"]])
+        self.assertNotIn("а^б",chargrams("а б"))
+        self.assertEqual(chargrams("Қ"),["^қ$"])
+        with self.assertRaises(ValueError):
+            search(corpus,queries,1,mode="bad")
