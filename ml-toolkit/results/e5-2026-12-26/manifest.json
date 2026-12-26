@@ -1,0 +1,26 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "format": "unquantized ONNX",
+  "provider": "CPUExecutionProvider",
+  "onnxruntime": "1.20.1",
+  "tokenizers": "0.21.0",
+  "model_sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+  "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+  "dimensions": 384,
+  "k": 3,
+  "max_tokens": 512,
+  "batch_size": 16,
+  "threads": 2,
+  "files": {
+    "fixtures/grounding-ru-kk/corpus.jsonl": "863bb5ea8e5891107fb47a34f080512a83621cc90b8dbcd6a0321a384533395f",
+    "fixtures/grounding-ru-kk/queries.jsonl": "1611ae12e53311a7ea539094f27e6662af3078e3145fbf0b33ddb5e0118ac57d",
+    "fixtures/grounding-ru-kk/judgments.jsonl": "97605e99df3cdfcf5ffa29967325c3e03af8501e3bfcc72c63c451d3be2678b1",
+    "fixtures/grounding-ru-kk/pairs.jsonl": "d047bc84b58ea5a82d65ff54870ca6e67756882a88198c525c5e10f418a725aa",
+    "fixtures/lexical/corpus.jsonl": "51978dcea2b95263615bac0597e91e0d2757022a94421e1536c00de2dd5a7271",
+    "fixtures/lexical-extended/queries.jsonl": "86986313f4ce896d2cebbd557f1a0861fc92162747486ca19dd26656ae14767f",
+    "fixtures/lexical-extended/gold.jsonl": "06326a992ee8f68804eec5486e3f4eec3dd24f220224a982fd84958dc868f3f8",
+    "results/e5-2026-12-26/ground-dense.jsonl": "73bf001d8767640657e3dd44c7442354834f7bda22e3a98307ed9f8355ba2a76",
+    "results/e5-2026-12-26/lexical-dense.jsonl": "79d7bc9761fc83d0d527b60edf40061acf3db688166646f9e900768b1bf6c9ef"
+  }
+}

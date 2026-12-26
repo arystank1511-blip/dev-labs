@@ -1,0 +1,8 @@
+{"id": "ru-exact", "ranked": ["ru-exhibition", "kk-library", "kk-math"], "scores": [0.8604223638654465, 0.7899189529003541, 0.7835174205346387]}
+{"id": "kk-exact", "ranked": ["kk-math", "ru-library", "ru-exhibition"], "scores": [0.8225756911448564, 0.7713265642351079, 0.7621524741079346]}
+{"id": "ru-paraphrase", "ranked": ["ru-exhibition", "kk-math", "ru-library"], "scores": [0.8233514279984763, 0.8118526732572453, 0.7919762598243806]}
+{"id": "kk-paraphrase", "ranked": ["kk-math", "ru-exhibition", "ru-library"], "scores": [0.8051695576119179, 0.7794276865035485, 0.7705114612531861]}
+{"id": "ru-morphology", "ranked": ["ru-exhibition", "ru-library", "kk-library"], "scores": [0.8005603161069496, 0.7714038703743334, 0.763890270303769]}
+{"id": "kk-morphology", "ranked": ["kk-math", "ru-exhibition", "ru-library"], "scores": [0.8075985407206652, 0.7671398364596471, 0.7590995300268881]}
+{"id": "ru-price", "ranked": ["ru-exhibition", "ru-library", "kk-math"], "scores": [0.8220199576725947, 0.7551065043415573, 0.7499112571663135]}
+{"id": "kk-price", "ranked": ["kk-math", "ru-exhibition", "ru-library"], "scores": [0.8172678008719512, 0.7589440106092152, 0.7496309794083904]}

@@ -1,0 +1,8 @@
+{"id": "ru-forward", "ranked": ["ru-route", "kk-route", "library"], "scores": [0.8763535633253927, 0.8216345370207462, 0.7662423147593124]}
+{"id": "ru-reverse", "ranked": ["ru-route", "kk-route", "library"], "scores": [0.8717910819412911, 0.8150851860234054, 0.7605497282194749]}
+{"id": "kk-forward", "ranked": ["kk-route", "ru-route", "library"], "scores": [0.837500205782864, 0.8181856134200061, 0.7893645079617668]}
+{"id": "kk-reverse", "ranked": ["kk-route", "ru-route", "library"], "scores": [0.8425088457148247, 0.8241251397416443, 0.7929624071335294]}
+{"id": "ru-course", "ranked": ["ru-course-outcome", "ru-course-count", "kk-course-outcome"], "scores": [0.8488131804550125, 0.8325867376425964, 0.8236946408564737]}
+{"id": "kk-course", "ranked": ["kk-course-count", "kk-course-outcome", "ru-course-outcome"], "scores": [0.8338288588801627, 0.8334404310385682, 0.8223150911405936]}
+{"id": "ru-price", "ranked": ["ru-route", "kk-route", "ru-course-count"], "scores": [0.8416013451847687, 0.8160318292940759, 0.7832149713543064]}
+{"id": "kk-price", "ranked": ["kk-route", "ru-route", "kk-course-count"], "scores": [0.8575103785191236, 0.8184421688708781, 0.816074045733257]}
