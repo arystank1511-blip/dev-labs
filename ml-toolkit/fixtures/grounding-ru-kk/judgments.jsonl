@@ -1,0 +1,8 @@
+{"id":"ru-forward","relevant":["ru-route"],"facts":{"trip-operates":{"supports":["ru-route"],"contradicts":[]}}}
+{"id":"ru-reverse","relevant":["ru-route"],"facts":{"trip-operates":{"supports":[],"contradicts":["ru-route"]}}}
+{"id":"kk-forward","relevant":["kk-route"],"facts":{"trip-operates":{"supports":["kk-route"],"contradicts":[]}}}
+{"id":"kk-reverse","relevant":["kk-route"],"facts":{"trip-operates":{"supports":[],"contradicts":["kk-route"]}}}
+{"id":"ru-course","relevant":["ru-course-count","ru-course-outcome"],"facts":{"six-workshops":{"supports":["ru-course-count"],"contradicts":[]},"three-projects":{"supports":["ru-course-outcome"],"contradicts":[]}}}
+{"id":"kk-course","relevant":["kk-course-count","kk-course-outcome"],"facts":{"six-workshops":{"supports":["kk-course-count"],"contradicts":[]},"three-projects":{"supports":["kk-course-outcome"],"contradicts":[]}}}
+{"id":"ru-price","relevant":[],"facts":{"ticket-cost":{"supports":[],"contradicts":[]}}}
+{"id":"kk-price","relevant":[],"facts":{"ticket-cost":{"supports":[],"contradicts":[]}}}

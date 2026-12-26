@@ -1,0 +1,4 @@
+{"id":"ru-forward","origin":"astana","destination":"kokshetau"}
+{"id":"ru-reverse","origin":"kokshetau","destination":"astana"}
+{"id":"kk-forward","origin":"astana","destination":"kokshetau"}
+{"id":"kk-reverse","origin":"kokshetau","destination":"astana"}
