@@ -84,3 +84,16 @@ coverage; `graded_retrieval.py` compares graded rankings; `csv_profile.py`
 reports missingness; `duplicate_groups.py` and `stratified_split.py` support
 data preparation; `slice_metrics.py` and `paired_sign_test.py` aid evaluation.
 Use each CLI with `--help` for input contracts.
+
+## Grounded retrieval lab (one-command replay)
+
+    python grounded_demo.py grounding-output
+
+Open `grounding-output/dashboard.html` to compare word BM25, trigram BM25,
+the saved local multilingual-E5-small capture, and RRF. The report separates
+retrieval relevance, annotated positive support, explicit contradiction,
+conflicting evidence and unknown claims. It also includes manual partial/full
+evidence controls and structured directional decisions, separately labeled
+from model outputs. No model download or API is needed for the replay.
+See [pinned E5 run and limitations](results/e5-2026-12-26/README.md) and
+[optional local encoding](E5-LOCAL.md). All examples are fictional controls.
