@@ -1,0 +1,7 @@
+{"id":"ru-route","routes":[{"origin":"astana","destination":"kokshetau","operates":true},{"origin":"kokshetau","destination":"astana","operates":false}]}
+{"id":"kk-route","routes":[{"origin":"astana","destination":"kokshetau","operates":true},{"origin":"kokshetau","destination":"astana","operates":false}]}
+{"id":"ru-course-count","routes":[]}
+{"id":"ru-course-outcome","routes":[]}
+{"id":"kk-course-count","routes":[]}
+{"id":"kk-course-outcome","routes":[]}
+{"id":"library","routes":[]}

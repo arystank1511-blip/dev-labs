@@ -1,0 +1,8 @@
+{"id":"ru-forward","text":"Есть рейс Астана → Кокшетау?","language":"ru","family":"bus-route","kind":"direction"}
+{"id":"ru-reverse","text":"Есть рейс Кокшетау → Астана?","language":"ru","family":"bus-route","kind":"direction"}
+{"id":"kk-forward","text":"Астана → Көкшетау рейсі бар ма?","language":"kk","family":"bus-route","kind":"direction"}
+{"id":"kk-reverse","text":"Көкшетау → Астана рейсі бар ма?","language":"kk","family":"bus-route","kind":"direction"}
+{"id":"ru-course","text":"Сколько занятий в курсе и что участник получит в конце?","language":"ru","family":"course","kind":"multi-fact"}
+{"id":"kk-course","text":"Курста неше сабақ бар және соңында қатысушы не алады?","language":"kk","family":"course","kind":"multi-fact"}
+{"id":"ru-price","text":"Сколько стоит билет на учебный автобус?","language":"ru","family":"bus-route","kind":"no-evidence"}
+{"id":"kk-price","text":"Оқу автобусының билеті қанша тұрады?","language":"kk","family":"bus-route","kind":"no-evidence"}
