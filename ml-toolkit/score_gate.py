@@ -3,6 +3,8 @@
 JSONL id,answerable (human boolean),score (finite number or null for no
 candidate). Select highest supported coverage subject to an explicit
 validation unsupported-acceptance ceiling; ties choose the stricter gate.
+Optional source-family IDs on every row prevent related questions from
+crossing validation and holdout; --require-family requires explicit grouping.
 Abstention on no candidate is unconditional. This is selection, not
 probability calibration or answer correctness.
 """
@@ -35,8 +37,21 @@ def evaluate(data,threshold):
                 unsupported_rate=accepted_unsupported/unsupported)
 
 
-def calibrate(validation,holdout,max_unsupported):
+def calibrate(validation,holdout,max_unsupported,require_family=False):
+    validation,holdout=list(validation),list(holdout)
     a,b=validate(validation),validate(holdout)
+    grouped=require_family or any("family" in row for row in validation+holdout)
+    if grouped:
+        def families(rows):
+            out=set()
+            for r in rows:
+                family=r.get("family")
+                if not isinstance(family,str) or not family.strip():
+                    raise ValueError("nonempty family required on every row")
+                out.add(family)
+            return out
+        if families(validation)&families(holdout):
+            raise ValueError("source families overlap validation and holdout")
     if a.keys()&b.keys():raise ValueError("validation and holdout IDs overlap")
     if type(max_unsupported) not in (int,float) or not 0<=max_unsupported<=1:
         raise ValueError("max unsupported rate must be within 0..1")
@@ -45,7 +60,7 @@ def calibrate(validation,holdout,max_unsupported):
     evaluated=[(t,evaluate(a,t)) for t in thresholds]
     feasible=[(t,r) for t,r in evaluated if r["unsupported_rate"]<=max_unsupported]
     threshold,selected=max(feasible,key=lambda row:row[1]["supported_rate"])
-    return dict(threshold=threshold,always_abstain=threshold is None,max_validation_unsupported=max_unsupported,
+    return dict(family_guard=grouped,threshold=threshold,always_abstain=threshold is None,max_validation_unsupported=max_unsupported,
                 validation=selected,holdout=evaluate(b,threshold),
                 validation_candidates=[dict(threshold=t,**r) for t,r in evaluated])
 
@@ -57,8 +72,9 @@ def read(path):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("validation");p.add_argument("holdout");p.add_argument("--max-unsupported",type=float,default=0)
+    p.add_argument("--require-family",action="store_true")
     a=p.parse_args()
-    try:r=calibrate(read(a.validation),read(a.holdout),a.max_unsupported)
+    try:r=calibrate(read(a.validation),read(a.holdout),a.max_unsupported,a.require_family)
     except (OSError,ValueError,AttributeError) as e:p.exit(2,f"{e}\n")
     print(json.dumps(r,indent=2))
 

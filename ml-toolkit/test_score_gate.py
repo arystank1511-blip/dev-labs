@@ -18,3 +18,14 @@ class ScoreGateTest(unittest.TestCase):
         val=[dict(id="a",answerable=True,score=1),dict(id="b",answerable=False,score=0)]
         with self.assertRaises(ValueError):calibrate(val,val,0)
         with self.assertRaises(ValueError):calibrate(val,val[:1],0)
+
+    def test_family_leakage_and_missing_metadata(self):
+        val=[dict(id="a",answerable=True,score=1,family="route-a"),
+             dict(id="b",answerable=False,score=0,family="route-a")]
+        test=[dict(id="c",answerable=True,score=1,family="route-b"),
+              dict(id="d",answerable=False,score=0,family="route-b")]
+        self.assertTrue(calibrate(val,test,0,True)["family_guard"])
+        with self.assertRaisesRegex(ValueError,"families overlap"):
+            calibrate(val,[dict(r,family="route-a") for r in test],0)
+        with self.assertRaisesRegex(ValueError,"family required"):
+            calibrate(val,[{k:v for k,v in r.items() if k!="family"} for r in test],0)
