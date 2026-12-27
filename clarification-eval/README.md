@@ -284,3 +284,57 @@ The utility requires every requested case, including failures, and reports
 request vs response errors, finish reasons, and token totals with the number
 of observations per field. Old traces without metadata remain supported;
 missing usage is not counted as zero.
+
+### Compare reliability before reviewing semantic quality
+
+    python capture_comparison.py fixtures/review-contracts.jsonl capture-direct capture-example
+
+This validates that every expected ID has a trace and that each successful
+trace's JSON exactly matches its saved output. It reports both-valid,
+left-only, right-only and both-failed counts overall and by language, with
+case IDs and finish reasons for failed pairs. Exit 1 means an incomplete
+pair set, not a poor semantic score; exit 2 means invalid or inconsistent
+inputs. All-failed captures are retained (an empty outputs file is valid
+only if every trace records failure).
+
+The review fixture now explicitly records `form` (direct or indirect).
+When supplied on all contracts, the blinded review balances A/B positions
+within each language/form stratum; the metadata stays in the hidden key,
+not the sheet. Decoded scores report `form:direct`, `form:indirect` and
+`ru:direct` etc. alongside overall and language totals. Older unstratified
+keys remain supported. This separates copying an already-ready instruction
+from failing to rewrite an indirect request.
+
+### Try conversation-turn demonstrations
+
+    python prompt_probe.py fixtures/review-briefs.jsonl capture-dialogue --policy dialogue
+    python capture_comparison.py fixtures/review-contracts.jsonl capture-direct capture-dialogue
+
+Unlike the prose `example` policy, `dialogue` provides the same two
+worked examples as alternating user/assistant message turns, with the
+assistant examples encoded in the target JSON format. The system prompt
+is identical to `direct`; the target brief remains last without an ID or
+contract. The changed formatting and message positions are a hypothesis,
+not a demonstrated quality improvement. Use a complete capture comparison
+before building a blind review, and keep the same cap across arms.
+
+The Dec 27 actual Qwen2.5-0.5B-Instruct Q4_K_M run (llama.cpp b6500,
+seed 42, cap 256) found 8/8 direct, 7/8 prose example, and 8/8 dialogue
+valid responses. The direct/dialogue literal checks were 6/8 and 8/8,
+respectively; the Kazakh indirect prompt still echoed the input in the
+dialogue arm. The full [saved captures and replay](results/qwen-dialogue-2026-12-27)
+include the malformed prose response and exact runtime/model hashes.
+This is a small synthetic format-and-literal comparison, not semantic
+quality or production evidence.
+
+### Check explicit placeholder allowlists
+
+On a contract, opt in with `"check_placeholders": true` to reject extra
+bracketed word tokens that do not appear among its required literals. This
+also distinguishes a required standalone placeholder from an inline
+Markdown link label. For example, `[күн] [орын]` with only `[күн]` allowed
+reports `[орын]` as unexpected; exact-date contracts may allow no
+placeholders. The conservative token pattern allows bracketed words with
+interior spaces/hyphens. It does not identify arbitrary placeholder
+syntaxes, and shortcut Markdown labels or bracket citations may be flagged;
+use it only for contracts with a known bracket-token convention.

@@ -1,0 +1,34 @@
+{
+  "passed": 8,
+  "total": 8,
+  "by_language": {
+    "ru": {
+      "passed": 4,
+      "total": 4
+    },
+    "kk": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "failures": [],
+  "echo": {
+    "count": 3,
+    "total": 8,
+    "by_language": {
+      "ru": {
+        "echoes": 0,
+        "total": 4
+      },
+      "kk": {
+        "echoes": 3,
+        "total": 4
+      }
+    },
+    "ids": [
+      "k01-indirect",
+      "k02-direct",
+      "k02-indirect"
+    ]
+  }
+}
