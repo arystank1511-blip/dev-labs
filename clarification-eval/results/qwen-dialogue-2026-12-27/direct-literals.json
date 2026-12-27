@@ -1,0 +1,54 @@
+{
+  "passed": 6,
+  "total": 8,
+  "by_language": {
+    "ru": {
+      "passed": 2,
+      "total": 4
+    },
+    "kk": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "failures": [
+    {
+      "id": "r01-indirect",
+      "language": "ru",
+      "missing_literals": [
+        "[дата]"
+      ],
+      "unexpected_iso_dates": [],
+      "unexpected_local_dates": []
+    },
+    {
+      "id": "r01-direct",
+      "language": "ru",
+      "missing_literals": [
+        "[дата]"
+      ],
+      "unexpected_iso_dates": [],
+      "unexpected_local_dates": []
+    }
+  ],
+  "echo": {
+    "count": 4,
+    "total": 8,
+    "by_language": {
+      "ru": {
+        "echoes": 1,
+        "total": 4
+      },
+      "kk": {
+        "echoes": 3,
+        "total": 4
+      }
+    },
+    "ids": [
+      "k01-direct",
+      "k01-indirect",
+      "k02-direct",
+      "r02-direct"
+    ]
+  }
+}

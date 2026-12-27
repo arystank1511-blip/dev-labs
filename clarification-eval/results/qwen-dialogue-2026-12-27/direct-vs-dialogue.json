@@ -1,0 +1,28 @@
+{
+  "complete_pairs": 8,
+  "review_ready": true,
+  "groups": {
+    "overall": {
+      "attempted": 8,
+      "both_valid": 8,
+      "both_failed": 0,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "ru": {
+      "attempted": 4,
+      "both_valid": 4,
+      "both_failed": 0,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "kk": {
+      "attempted": 4,
+      "both_valid": 4,
+      "both_failed": 0,
+      "left_only": 0,
+      "right_only": 0
+    }
+  },
+  "failed_pairs": []
+}

@@ -1,0 +1,28 @@
+{
+  "attempted": 8,
+  "valid": 7,
+  "failures": {
+    "response_error": 1
+  },
+  "finish_reasons": {
+    "stop": 7,
+    "length": 1
+  },
+  "usage": {
+    "prompt_tokens": {
+      "observed": 8,
+      "missing": 0,
+      "sum": 2472
+    },
+    "completion_tokens": {
+      "observed": 8,
+      "missing": 0,
+      "sum": 577
+    },
+    "total_tokens": {
+      "observed": 8,
+      "missing": 0,
+      "sum": 3049
+    }
+  }
+}

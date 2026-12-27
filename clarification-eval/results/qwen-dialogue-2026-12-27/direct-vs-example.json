@@ -1,0 +1,36 @@
+{
+  "complete_pairs": 7,
+  "review_ready": false,
+  "groups": {
+    "overall": {
+      "attempted": 8,
+      "both_valid": 7,
+      "both_failed": 0,
+      "left_only": 1,
+      "right_only": 0
+    },
+    "ru": {
+      "attempted": 4,
+      "both_valid": 4,
+      "both_failed": 0,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "kk": {
+      "attempted": 4,
+      "both_valid": 3,
+      "both_failed": 0,
+      "left_only": 1,
+      "right_only": 0
+    }
+  },
+  "failed_pairs": [
+    {
+      "id": "k01-indirect",
+      "language": "kk",
+      "outcome": "left_only",
+      "left_finish_reason": "stop",
+      "right_finish_reason": "length"
+    }
+  ]
+}
