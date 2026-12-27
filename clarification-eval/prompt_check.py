@@ -7,6 +7,11 @@ import re
 import sys
 import unicodedata
 
+# Conservative bracket tokens: one or more word characters, with optional
+# interior spaces or hyphens. Inline/reference Markdown links are excluded.
+PLACEHOLDER = re.compile(r"(?<![\w\[])\[[^\W\d_][\w]*(?:[ -][\w]+)*\](?![\w\]\(\[])",
+                         re.UNICODE)
+
 ISO_DATE = re.compile(r"(?<!\w)[0-9]{4}-[0-9]{2}-[0-9]{2}(?!\w)")
 
 
@@ -163,19 +168,28 @@ def check(contracts, outputs, briefs=None):
             raise ValueError(f"{key}: check_local_conflicts needs an ISO requirement and no local-date ban")
         local_dates = local_date_mentions(prompt) if forbid_local_dates else []
         conflicts = local_date_conflicts(prompt, allowed_dates) if check_local_conflicts else []
+        check_placeholders = row.get("check_placeholders", False)
+        if not isinstance(check_placeholders, bool):
+            raise ValueError(f"{key}: check_placeholders must be a boolean")
+        found_placeholders = set(PLACEHOLDER.findall(prompt))
+        allowed_placeholders = set(PLACEHOLDER.findall(" ".join(required)))
+        extra_placeholders = sorted(found_placeholders - allowed_placeholders) if check_placeholders else []
         found_dates = set(ISO_DATE.findall(prompt))
         unexpected = sorted(found_dates - allowed_dates)
         missing = [
             value for value in required
-            if (value not in found_dates if ISO_DATE.fullmatch(value) else value not in prompt)
+            if (value not in found_dates if ISO_DATE.fullmatch(value) else
+                value not in found_placeholders if check_placeholders and PLACEHOLDER.fullmatch(value) else
+                value not in prompt)
         ]
         by_language[language]["total"] += 1
-        if missing or unexpected or local_dates or conflicts:
+        if missing or unexpected or local_dates or conflicts or extra_placeholders:
             failures.append({
                 "id": key, "language": language,
                 "missing_literals": missing, "unexpected_iso_dates": unexpected,
                 **({"unexpected_local_dates": local_dates} if forbid_local_dates else {}),
                 **({"conflicting_local_dates": conflicts} if check_local_conflicts else {}),
+                **({"unexpected_placeholders": extra_placeholders} if check_placeholders else {}),
             })
         else:
             by_language[language]["passed"] += 1
