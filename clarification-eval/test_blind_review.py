@@ -21,6 +21,10 @@ class BlindReviewTest(unittest.TestCase):
         sheet, key = build(*args)
         self.assertEqual((sheet, key), build(*args))
         self.assertEqual(len(sheet), 8)
+        self.assertEqual(Counter((r["language"], r["form"], r["A"]) for r in key),
+                         Counter({(lang, form, arm): 1 for lang in ("ru", "kk")
+                                  for form in ("direct", "indirect")
+                                  for arm in ("retain", "direct")}))
         self.assertEqual(Counter((row["language"], row["A"]) for row in key),
                          Counter({(lang, arm): 2 for lang in ("ru", "kk")
                                   for arm in ("retain", "direct")}))
@@ -29,6 +33,11 @@ class BlindReviewTest(unittest.TestCase):
             self.assertEqual(a["id"], b["id"])
             for label in ("A", "B"):
                 self.assertEqual(a[label], getattr(self, b[label])[b["case_id"]]["prompt"])
+
+    def test_missing_form_in_stratified_review_is_rejected(self):
+        self.contracts[next(iter(self.contracts))].pop("form")
+        with self.assertRaisesRegex(ValueError, "every form"):
+            build(self.contracts, self.briefs, self.retain, self.direct, 42)
 
     def test_incomplete_capture_is_rejected(self):
         self.direct.pop(next(iter(self.direct)))

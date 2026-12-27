@@ -23,9 +23,12 @@ def build(contracts, briefs, retain, direct, seed, arms=("retain","direct")):
     # does not exclude an output from review.
     for outputs in (retain, direct):
         check(contracts, outputs, briefs)
+    group_by_form = any("form" in contract for contract in contracts.values())
     groups = defaultdict(list)
     for case_id, contract in sorted(contracts.items()):
-        groups[contract["language"]].append(case_id)
+        if group_by_form and contract.get("form") not in ("direct", "indirect"):
+            raise ValueError(f"{case_id}: every form must be direct or indirect")
+        groups[(contract["language"], contract.get("form"))].append(case_id)
 
     rng = Random(seed)
     order = {}
@@ -45,7 +48,8 @@ def build(contracts, briefs, retain, direct, seed, arms=("retain","direct")):
                       "A": arms[0][1], "B": arms[1][1]})
         key.append({"id": review_id, "case_id": case_id,
                     "language": contracts[case_id]["language"],
-                    "A": arms[0][0], "B": arms[1][0]})
+                    "A": arms[0][0], "B": arms[1][0],
+                    **({"form": contracts[case_id]["form"]} if group_by_form else {})})
     return sheet, key
 
 
