@@ -97,3 +97,26 @@ evidence controls and structured directional decisions, separately labeled
 from model outputs. No model download or API is needed for the replay.
 See [pinned E5 run and limitations](results/e5-2026-12-26/README.md) and
 [optional local encoding](E5-LOCAL.md). All examples are fictional controls.
+
+### Exam-cycle date scope (RU/KK)
+
+```sh
+python ml-toolkit/date_scope_demo.py /tmp/date-scope-report
+```
+
+Run from the repository root with a fresh output directory, then open
+`index.html` or inspect `comparison.json`. The lab compares word/character
+BM25 with the actual saved multilingual-E5-small ranking capture, using five
+original paraphrases of official public documents. In four explicit-year
+queries word and E5 rank the correct notice first (4/4), while char3 ranks
+the wrong year first twice (2/4); all methods retrieve it within three.
+A narrow RU/KK rule parser and manually annotated evidence recover 4/4
+correct dates at k=3 and ask for clarification in both unspecified-year
+questions. Five separate manual controls include no matching year, missing
+closing hour and payment duration. This is a selected regression fixture,
+not a general model benchmark, live registration advice, or model-generated
+fact extraction.
+
+Tools: `scoped_facts.py` resolves exact family/cycle/field facts and abstains
+on uncertainty; `exam_scope_parser.py` parses narrowly scoped exam requests;
+`date_scope_eval.py` separates retrieval and answer-value checks.
