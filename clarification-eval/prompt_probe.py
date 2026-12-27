@@ -27,17 +27,37 @@ EXAMPLES = (
     "[орын] белгісін сақта. Output prompt: Жиналыс жоспарын жаз. [орын] белгісін сақта."
 )
 
+# Same task and constraints as the prose example arm, represented as
+# actual user/assistant turns; the following target brief remains label-free.
+DIALOGUE_EXAMPLES = (
+    ("Мне нужен промпт, чтобы ИИ написал план встречи. Сохрани [место].",
+     "Напиши план встречи. Сохрани [место]."),
+    ("Жиналыс жоспарын жазатын ИИ-ға промпт керек. [орын] белгісін сақта.",
+     "Жиналыс жоспарын жаз. [орын] белгісін сақта."),
+)
+POLICIES = ("basic", "retain", "direct", "example", "dialogue")
+
 
 def payload(brief, policy, max_tokens=256):
     if type(max_tokens) is not int or not 1<=max_tokens<=1024:
         raise ValueError("max_tokens must be 1..1024")
+    if policy not in POLICIES:
+        raise ValueError(f"unknown policy: {policy}")
+    system = SYSTEM + (RETENTION if policy != "basic" else "")
+    if policy in ("direct", "example", "dialogue"):
+        system += DIRECT
+    if policy == "example":
+        system += EXAMPLES
+    messages = [{"role": "system", "content": system}]
+    if policy == "dialogue":
+        for example_input, example_output in DIALOGUE_EXAMPLES:
+            messages.extend([
+                {"role": "user", "content": example_input},
+                {"role": "assistant", "content": json.dumps({"prompt": example_output}, ensure_ascii=False)},
+            ])
+    messages.append({"role": "user", "content": brief})
     return {
-        "messages": [
-            {"role": "system", "content": SYSTEM + (RETENTION if policy in ("retain", "direct", "example") else "")
-                        + (DIRECT if policy in ("direct","example") else "")
-                        + (EXAMPLES if policy == "example" else "")},
-            {"role": "user", "content": brief},
-        ],
+        "messages": messages,
         "temperature": 0,
         "seed": 42,
         "max_tokens": max_tokens,
@@ -84,7 +104,7 @@ def main():
     parser.add_argument("briefs", type=Path, help="JSONL with only id and brief")
     parser.add_argument("output", type=Path, help="New folder for captures and traces")
     parser.add_argument("--port", type=int, default=8080)
-    parser.add_argument("--policy", required=True, choices=("basic", "retain", "direct", "example"))
+    parser.add_argument("--policy", required=True, choices=POLICIES)
     parser.add_argument("--max-tokens",type=int,default=256,help="Generation cap; hold equal across arms")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:

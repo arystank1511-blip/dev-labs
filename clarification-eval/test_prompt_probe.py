@@ -5,7 +5,7 @@ import unittest
 
 from local_probe import load_prompts, Completion
 from prompt_check import read_rows
-from prompt_probe import parse, payload, run
+from prompt_probe import parse, payload, run, DIALOGUE_EXAMPLES
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
@@ -24,6 +24,21 @@ class PromptProbeTest(unittest.TestCase):
         self.assertNotEqual(basic["messages"][0], retain["messages"][0])
         self.assertEqual({k: v for k, v in basic.items() if k != "messages"},
                          {k: v for k, v in retain.items() if k != "messages"})
+
+    def test_dialogue_examples_preserve_target_and_decoding(self):
+        direct = payload("Новый бриф", "direct")
+        dialogue = payload("Новый бриф", "dialogue")
+        self.assertEqual(dialogue["messages"][0], direct["messages"][0])
+        self.assertEqual(dialogue["messages"][-1], direct["messages"][-1])
+        self.assertEqual({k: v for k, v in dialogue.items() if k != "messages"},
+                         {k: v for k, v in direct.items() if k != "messages"})
+        for i, (example_input, example_output) in enumerate(DIALOGUE_EXAMPLES):
+            user, assistant = dialogue["messages"][1 + i*2:3 + i*2]
+            self.assertEqual(user, {"role": "user", "content": example_input})
+            self.assertEqual(assistant["role"], "assistant")
+            self.assertEqual(parse(assistant["content"]), example_output)
+        with self.assertRaisesRegex(ValueError, "unknown policy"):
+            payload("text", "typo")
 
     def test_rejects_invalid_output_without_empty_replacements(self):
         responses = iter(['{"prompt":"Күн: [күн]"}', '{"prompt":" "}'])
