@@ -144,6 +144,27 @@ class PromptCheckTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must be a boolean"):
             check(contracts, outputs)
 
+    def test_placeholder_allowlist_marks_new_or_misused_tokens(self):
+        contracts = {"p": {"language": "kk", "required": ["[күн]"], "check_placeholders": True}}
+        output = {"p": {"prompt": "[күн] [орын] [сілтеме](https://example.org)"}}
+        failure = check(contracts, output)["failures"][0]
+        self.assertEqual(failure["missing_literals"], [])
+        self.assertEqual(failure["unexpected_placeholders"], ["[орын]"])
+        output["p"]["prompt"] = "[күн](https://example.org)"
+        self.assertEqual(check(contracts, output)["failures"][0]["missing_literals"], ["[күн]"])
+        output["p"]["prompt"] = "Күнді [күн] белгісімен көрсет."
+        self.assertEqual(check(contracts, output)["passed"], 1)
+
+    def test_placeholder_allowlist_supports_zero_placeholders_and_opt_in(self):
+        contracts = {"p": {"language": "ru", "required": ["2027-01-18"], "check_placeholders": True}}
+        output = {"p": {"prompt": "2027-01-18 [дата]"}}
+        self.assertEqual(check(contracts, output)["failures"][0]["unexpected_placeholders"], ["[дата]"])
+        contracts["p"]["check_placeholders"] = False
+        self.assertEqual(check(contracts, output)["passed"], 1)
+        contracts["p"]["check_placeholders"] = "true"
+        with self.assertRaisesRegex(ValueError, "must be a boolean"):
+            check(contracts, output)
+
     def test_empty_prompt_is_invalid(self):
         outputs = read_rows(FIXTURES / "prompt-good.jsonl")
         outputs["p02"]["prompt"] = " "
