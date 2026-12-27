@@ -1,0 +1,5 @@
+{"id":"no-2026","family":"ent-january","cycle":2026,"field":"open_date","ranked":["ru-2027","kk-2027"],"expected_decision":"unknown","expected":null}
+{"id":"close-hour-2026","family":"ent-january","cycle":2026,"field":"close_time","ranked":["ru-2027","ru-2026","kk-pay"],"expected_decision":"unknown","expected":null}
+{"id":"close-hour-2027","family":"ent-january","cycle":2027,"field":"close_time","ranked":["ru-2026","ru-2027","kk-pay"],"expected_decision":"supported","expected":"18:00"}
+{"id":"payment","family":"ent-january","cycle":null,"general":true,"field":"payment_duration","ranked":["ru-2027","kk-pay"],"expected_decision":"supported","expected":"PT1H"}
+{"id":"ambiguous-cycle","family":"ent-january","cycle":null,"field":"open_date","ranked":["ru-2027"],"expected_decision":"clarify_cycle","expected":null}

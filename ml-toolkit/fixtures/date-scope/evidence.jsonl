@@ -1,0 +1,5 @@
+{"id":"ru-2026","family":"ent-january","cycle":2026,"facts":{"open_date":"2025-12-22","close_date":"2025-12-30"}}
+{"id":"ru-2027","family":"ent-january","cycle":2027,"facts":{"open_date":"2026-12-20","close_date":"2026-12-30","close_time":"18:00"}}
+{"id":"kk-2026","family":"ent-january","cycle":2026,"facts":{"open_date":"2025-12-22","close_date":"2025-12-30"}}
+{"id":"kk-2027","family":"ent-january","cycle":2027,"facts":{"open_date":"2026-12-20","close_date":"2026-12-30","close_time":"18:00"}}
+{"id":"kk-pay","family":"ent-january","cycle":null,"facts":{"payment_duration":"PT1H"}}
