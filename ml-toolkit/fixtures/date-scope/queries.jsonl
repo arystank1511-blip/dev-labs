@@ -1,0 +1,6 @@
+{"id":"ru-2026","text":"Когда открылась регистрация на январское ЕНТ 2026?","language":"ru","family":"ent-january","cycle":2026,"field":"open_date","expected":"2025-12-22"}
+{"id":"ru-2027","text":"Когда открылась регистрация на январское ЕНТ 2027?","language":"ru","family":"ent-january","cycle":2027,"field":"open_date","expected":"2026-12-20"}
+{"id":"kk-2026","text":"2026 жылғы қаңтар ҰБТ-сына тіркеу қашан ашылды?","language":"kk","family":"ent-january","cycle":2026,"field":"open_date","expected":"2025-12-22"}
+{"id":"kk-2027","text":"2027 жылғы қаңтар ҰБТ-сына тіркеу қашан ашылды?","language":"kk","family":"ent-january","cycle":2027,"field":"open_date","expected":"2026-12-20"}
+{"id":"ru-unspecified","text":"Когда открылась регистрация на январское ЕНТ?","language":"ru","family":"ent-january","cycle":null,"field":"open_date","expected":null}
+{"id":"kk-unspecified","text":"Қаңтар ҰБТ-сына тіркеу қашан ашылды?","language":"kk","family":"ent-january","cycle":null,"field":"open_date","expected":null}
