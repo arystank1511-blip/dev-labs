@@ -1,0 +1,9 @@
+{"id":"inspect_queue","disposition":"explain","description":"Inspect the version 1 queue. Retired, not current guidance."}
+{"id":"inspect_status","disposition":"explain","description":"Read the desktop synchronization status panel and public error category."}
+{"id":"inspect_connectivity","disposition":"explain","description":"Read the mobile connectivity indicator."}
+{"id":"inspect_preview","disposition":"explain","description":"Check the PDF preview page range."}
+{"id":"inspect_export_sheet","disposition":"explain","description":"Select a note and inspect the mobile export sheet."}
+{"id":"clear_preview_cache","disposition":"confirm","description":"Explain cache regeneration and obtain explicit consent before any action."}
+{"id":"escalate_login","disposition":"escalate","description":"Escalate persistent sign-in trouble to account support."}
+{"id":"inspect_import","disposition":"explain","description":"Inspect the import status separately from synchronization."}
+{"id":"inspect_invoices","disposition":"explain","description":"Inspect invoice history; do not infer refund policy."}

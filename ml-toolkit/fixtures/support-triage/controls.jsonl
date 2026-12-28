@@ -1,0 +1,6 @@
+{"id":"only-retired","family":"sync","platform":"desktop","version":1,"ranked":["sync-v1"],"expected":"unknown","action":null}
+{"id":"missing-platform","family":"sync","platform":null,"version":2,"ranked":["sync-v2"],"expected":"clarify","action":null}
+{"id":"wrong-platform","family":"sync","platform":"mobile","version":2,"ranked":["sync-v2"],"expected":"unknown","action":null}
+{"id":"cache","family":"storage","platform":"desktop","version":2,"ranked":["storage"],"expected":"confirm","action":"clear_preview_cache"}
+{"id":"refund","family":"refund","platform":"desktop","version":2,"ranked":["billing"],"expected":"unknown","action":null}
+{"id":"login","family":"login","platform":"desktop","version":2,"ranked":["login-service"],"expected":"escalate","action":"escalate_login"}
