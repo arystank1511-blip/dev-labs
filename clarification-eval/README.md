@@ -338,3 +338,60 @@ placeholders. The conservative token pattern allows bracketed words with
 interior spaces/hyphens. It does not identify arbitrary placeholder
 syntaxes, and shortcut Markdown labels or bracket citations may be flagged;
 use it only for contracts with a known bracket-token convention.
+
+### Replay review diagnostics without pretending to grade meaning
+
+A literal check can pass even when the surrounding instruction is damaged.
+The Dec 28 replay uses the already-saved Dec 27 Qwen outputs, not a new
+model run. The new `fixtures/review-clauses.jsonl` annotates explicit
+constraints with alternative token sequences. These annotations were
+developed **after** inspecting the public captures, so the replay is a
+diagnostic, not a held-out benchmark. Token matching ignores case,
+canonical Unicode differences and punctuation; it cannot understand
+negation, paraphrases, inflection or entailment.
+
+    d=results/qwen-dialogue-2026-12-27
+    python clause_evidence.py fixtures/review-clauses.jsonl "$d/dialogue/outputs.jsonl"
+    python language_surface.py fixtures/review-contracts.jsonl fixtures/review-briefs.jsonl "$d/dialogue/outputs.jsonl"
+    python diagnostic_transitions.py fixtures/review-contracts.jsonl fixtures/review-clauses.jsonl fixtures/review-briefs.jsonl "$d/direct/outputs.jsonl" "$d/dialogue/outputs.jsonl"
+
+The language-surface check flags novel tokens with Kazakh-specific
+letters in a Russian output and novel mixed Latin/Cyrillic tokens.
+It excludes tokens already present in the brief (for example URL or a
+name), is deliberately not a language classifier, and does not infer
+wrong language from a Kazakh output without distinctive letters.
+Neither surface diagnostic exits nonzero simply for flagged evidence.
+
+The [saved paired diagnostic replay](results/qwen-dialogue-2026-12-27/diagnostic-review-2026-12-28.json)
+retains all eight cases. Direct had 6/8 literal passes and 26/28 annotated
+clause surface matches; dialogue had 8/8 and 21/28, respectively.
+Two clause matches appear in dialogue that were missing in direct, while
+seven no longer match. Four dialogue literal-pass cases lack at least one
+annotated surface phrase; two indirect briefs echo the source, and one
+Russian output gains an orthographic flag. In particular, r02-indirect
+keeps the supplied date but loses the annotated URL-storage and
+no-new-features evidence and has novel Kazakh-marked tokens. In contrast,
+r01-indirect gains the required placeholder and the no-invented-score
+phrase. None of these observations is an automatic quality judgment:
+matched phrases can be negated or incidental, and absent phrases can be
+valid paraphrases. The report never combines diagnostics into a quality
+score and does not include a blind reviewer rating.
+
+### Fill a genuinely blind review offline
+
+    d=results/qwen-dialogue-2026-12-27
+    python blind_review.py fixtures/review-contracts.jsonl fixtures/review-briefs.jsonl "$d/direct/outputs.jsonl" "$d/dialogue/outputs.jsonl" review-fresh --arms direct dialogue
+    python review_form.py review-fresh/review.jsonl review-fresh/form.html
+
+Open the generated HTML locally. It contains only the review sheet, uses
+no network or external assets, and rejects accidental hidden-key fields.
+All A/B rubric choices start blank; every choice is required before export.
+After rating, save the downloaded scores.jsonl and decode with the private
+review key:
+
+    python score_review.py review-fresh/key.jsonl ~/Downloads/scores.jsonl --arms direct dialogue
+
+A reviewer must actually fill the form. There are no automatically selected
+ratings. The reviewer should not have seen the source captures, diagnostics
+or policy assignments. The generated form and scores remain separate from
+the public saved captures.
