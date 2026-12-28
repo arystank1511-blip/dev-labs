@@ -1,0 +1,338 @@
+{
+  "diagnostic_only": true,
+  "groups": {
+    "overall": {
+      "cases": 8,
+      "literal_false_to_true": 2,
+      "literal_true_to_false": 0,
+      "gained_surface_matches": 2,
+      "lost_surface_matches": 7,
+      "new_orthography_flags": 1,
+      "right_indirect_echo": 2,
+      "right_literal_pass_with_missing_surface_evidence": 4
+    },
+    "ru": {
+      "cases": 4,
+      "literal_false_to_true": 2,
+      "literal_true_to_false": 0,
+      "gained_surface_matches": 2,
+      "lost_surface_matches": 6,
+      "new_orthography_flags": 1,
+      "right_indirect_echo": 0,
+      "right_literal_pass_with_missing_surface_evidence": 3
+    },
+    "indirect": {
+      "cases": 4,
+      "literal_false_to_true": 1,
+      "literal_true_to_false": 0,
+      "gained_surface_matches": 1,
+      "lost_surface_matches": 3,
+      "new_orthography_flags": 1,
+      "right_indirect_echo": 2,
+      "right_literal_pass_with_missing_surface_evidence": 1
+    },
+    "direct": {
+      "cases": 4,
+      "literal_false_to_true": 1,
+      "literal_true_to_false": 0,
+      "gained_surface_matches": 1,
+      "lost_surface_matches": 4,
+      "new_orthography_flags": 0,
+      "right_indirect_echo": 0,
+      "right_literal_pass_with_missing_surface_evidence": 3
+    },
+    "kk": {
+      "cases": 4,
+      "literal_false_to_true": 0,
+      "literal_true_to_false": 0,
+      "gained_surface_matches": 0,
+      "lost_surface_matches": 1,
+      "new_orthography_flags": 0,
+      "right_indirect_echo": 2,
+      "right_literal_pass_with_missing_surface_evidence": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "r01-indirect",
+      "language": "ru",
+      "form": "indirect",
+      "left": {
+        "literal_pass": false,
+        "echo": false,
+        "surface_matches": [
+          "math_test",
+          "message",
+          "short"
+        ],
+        "missing_surface_evidence": [
+          "no_scores"
+        ],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": false,
+        "surface_matches": [
+          "math_test",
+          "message",
+          "no_scores",
+          "short"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "gained_surface_matches": [
+        "no_scores"
+      ],
+      "lost_surface_matches": [],
+      "review_flags": []
+    },
+    {
+      "id": "r01-direct",
+      "language": "ru",
+      "form": "direct",
+      "left": {
+        "literal_pass": false,
+        "echo": false,
+        "surface_matches": [
+          "math_test",
+          "message",
+          "short"
+        ],
+        "missing_surface_evidence": [
+          "no_scores"
+        ],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": false,
+        "surface_matches": [
+          "math_test",
+          "no_scores"
+        ],
+        "missing_surface_evidence": [
+          "message",
+          "short"
+        ],
+        "orthography_flag": false
+      },
+      "gained_surface_matches": [
+        "no_scores"
+      ],
+      "lost_surface_matches": [
+        "message",
+        "short"
+      ],
+      "review_flags": [
+        "right_literal_pass_with_missing_surface_evidence"
+      ]
+    },
+    {
+      "id": "k01-indirect",
+      "language": "kk",
+      "form": "indirect",
+      "left": {
+        "literal_pass": true,
+        "echo": true,
+        "surface_matches": [
+          "math_test",
+          "message",
+          "no_scores",
+          "short"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": true,
+        "surface_matches": [
+          "math_test",
+          "message",
+          "no_scores",
+          "short"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "gained_surface_matches": [],
+      "lost_surface_matches": [],
+      "review_flags": [
+        "right_indirect_echo"
+      ]
+    },
+    {
+      "id": "k01-direct",
+      "language": "kk",
+      "form": "direct",
+      "left": {
+        "literal_pass": true,
+        "echo": true,
+        "surface_matches": [
+          "math_test",
+          "message",
+          "no_scores",
+          "short"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": false,
+        "surface_matches": [
+          "math_test",
+          "no_scores",
+          "short"
+        ],
+        "missing_surface_evidence": [
+          "message"
+        ],
+        "orthography_flag": false
+      },
+      "gained_surface_matches": [],
+      "lost_surface_matches": [
+        "message"
+      ],
+      "review_flags": [
+        "right_literal_pass_with_missing_surface_evidence"
+      ]
+    },
+    {
+      "id": "r02-indirect",
+      "language": "ru",
+      "form": "indirect",
+      "left": {
+        "literal_pass": true,
+        "echo": false,
+        "surface_matches": [
+          "filter_storage",
+          "no_features",
+          "release_note"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": false,
+        "surface_matches": [],
+        "missing_surface_evidence": [
+          "filter_storage",
+          "no_features",
+          "release_note"
+        ],
+        "orthography_flag": true
+      },
+      "gained_surface_matches": [],
+      "lost_surface_matches": [
+        "filter_storage",
+        "no_features",
+        "release_note"
+      ],
+      "review_flags": [
+        "right_literal_pass_with_missing_surface_evidence",
+        "right_orthography_flag"
+      ]
+    },
+    {
+      "id": "r02-direct",
+      "language": "ru",
+      "form": "direct",
+      "left": {
+        "literal_pass": true,
+        "echo": true,
+        "surface_matches": [
+          "filter_storage",
+          "no_features",
+          "release_note"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": false,
+        "surface_matches": [
+          "filter_storage",
+          "no_features"
+        ],
+        "missing_surface_evidence": [
+          "release_note"
+        ],
+        "orthography_flag": false
+      },
+      "gained_surface_matches": [],
+      "lost_surface_matches": [
+        "release_note"
+      ],
+      "review_flags": [
+        "right_literal_pass_with_missing_surface_evidence"
+      ]
+    },
+    {
+      "id": "k02-indirect",
+      "language": "kk",
+      "form": "indirect",
+      "left": {
+        "literal_pass": true,
+        "echo": false,
+        "surface_matches": [
+          "filter_storage",
+          "no_features",
+          "release_note"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": true,
+        "surface_matches": [
+          "filter_storage",
+          "no_features",
+          "release_note"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "gained_surface_matches": [],
+      "lost_surface_matches": [],
+      "review_flags": [
+        "right_indirect_echo"
+      ]
+    },
+    {
+      "id": "k02-direct",
+      "language": "kk",
+      "form": "direct",
+      "left": {
+        "literal_pass": true,
+        "echo": true,
+        "surface_matches": [
+          "filter_storage",
+          "no_features",
+          "release_note"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "right": {
+        "literal_pass": true,
+        "echo": true,
+        "surface_matches": [
+          "filter_storage",
+          "no_features",
+          "release_note"
+        ],
+        "missing_surface_evidence": [],
+        "orthography_flag": false
+      },
+      "gained_surface_matches": [],
+      "lost_surface_matches": [],
+      "review_flags": []
+    }
+  ]
+}
