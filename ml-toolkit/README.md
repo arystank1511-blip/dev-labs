@@ -120,3 +120,27 @@ fact extraction.
 Tools: `scoped_facts.py` resolves exact family/cycle/field facts and abstains
 on uncertainty; `exam_scope_parser.py` parses narrowly scoped exam requests;
 `date_scope_eval.py` separates retrieval and answer-value checks.
+
+### Offline support-ticket triage
+
+```sh
+python ml-toolkit/support_triage_demo.py /tmp/support-triage-report
+```
+
+Open the generated `index.html` (no API, deployment or sign-in). NoteDock
+is an invented product; nine knowledge snippets and sixteen paired RU/KK
+tickets test version, platform, retired sources, unsupported requests,
+ambiguity, confirmation and escalation. Ten tickets have eligible evidence.
+Raw word BM25 hits @3 7/10, char3 6/10, saved multilingual E5 9/10.
+Scoped policy decisions are correct 13/16, 12/16 and 15/16 respectively.
+Filtering the full rankings before truncation using manually supplied
+correct scope yields 16/16 decisions on this deliberately selected dataset.
+This does not show production quality or teach a model to extract metadata.
+Corrupting the platform annotation yields six wrong E5 recommendations
+out of ten known-evidence cases; increasing the annotated version leaves
+all ten unresolved. The dashboard displays those controls separately.
+No actual action is executed.
+
+Supporting commands: `support_policy.py`, `support_rank_filter.py`,
+`support_triage_eval.py`. The saved E5 capture includes setup hashes and
+all nine ranks; the lexical methods are rerun locally.
