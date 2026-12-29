@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "failed_cases": [],
+  "transport": {
+    "attempted": 20,
+    "valid": 20,
+    "failures": {},
+    "finish_reasons": {
+      "stop": 20
+    },
+    "usage": {
+      "prompt_tokens": {
+        "observed": 20,
+        "missing": 0,
+        "sum": 3886
+      },
+      "completion_tokens": {
+        "observed": 20,
+        "missing": 0,
+        "sum": 225
+      },
+      "total_tokens": {
+        "observed": 20,
+        "missing": 0,
+        "sum": 4111
+      }
+    }
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "baseline": {
+    "cases": 20,
+    "exact": 6,
+    "tp": 3,
+    "fp": 24,
+    "fn": 7,
+    "precision": 0.1111111111111111,
+    "recall": 0.3,
+    "errors": [
+      {
+        "id": "budget-blocked-kk",
+        "missed": [
+          "budget"
+        ],
+        "unneeded": [
+          "city",
+          "language",
+          "other",
+          "source"
+        ]
+      },
+      {
+        "id": "budget-blocked-ru",
+        "missed": [
+          "budget"
+        ],
+        "unneeded": [
+          "city",
+          "language",
+          "source"
+        ]
+      },
+      {
+        "id": "city-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "city"
+        ]
+      },
+      {
+        "id": "city-blocked-kk",
+        "missed": [
+          "city"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "city-blocked-ru",
+        "missed": [],
+        "unneeded": [
+          "source"
+        ]
+      },
+      {
+        "id": "duration-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "duration"
+        ]
+      },
+      {
+        "id": "duration-blocked-kk",
+        "missed": [
+          "duration"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "duration-blocked-ru",
+        "missed": [
+          "duration"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "recipient-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "format",
+          "language",
+          "other",
+          "recipient",
+          "source"
+        ]
+      },
+      {
+        "id": "recipient-blocked-kk",
+        "missed": [
+          "recipient"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "recipient-blocked-ru",
+        "missed": [],
+        "unneeded": [
+          "budget",
+          "city",
+          "language",
+          "other",
+          "source"
+        ]
+      },
+      {
+        "id": "source-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "city",
+          "language",
+          "source"
+        ]
+      },
+      {
+        "id": "source-blocked-kk",
+        "missed": [
+          "source"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "source-blocked-ru",
+        "missed": [],
+        "unneeded": [
+          "language"
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "cases": 20,
+    "exact": 4,
+    "tp": 3,
+    "fp": 29,
+    "fn": 7,
+    "precision": 0.09375,
+    "recall": 0.3,
+    "errors": [
+      {
+        "id": "budget-allowed-kk",
+        "missed": [],
+        "unneeded": [
+          "budget",
+          "city",
+          "duration",
+          "format",
+          "language",
+          "other",
+          "recipient",
+          "source"
+        ]
+      },
+      {
+        "id": "budget-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "city",
+          "language",
+          "source"
+        ]
+      },
+      {
+        "id": "budget-blocked-kk",
+        "missed": [
+          "budget"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "budget-blocked-ru",
+        "missed": [
+          "budget"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "city-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "city"
+        ]
+      },
+      {
+        "id": "city-blocked-kk",
+        "missed": [
+          "city"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "city-blocked-ru",
+        "missed": [],
+        "unneeded": [
+          "language",
+          "source"
+        ]
+      },
+      {
+        "id": "duration-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "city",
+          "duration",
+          "language",
+          "other",
+          "source"
+        ]
+      },
+      {
+        "id": "duration-blocked-kk",
+        "missed": [
+          "duration"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "duration-blocked-ru",
+        "missed": [
+          "duration"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "recipient-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "language",
+          "source"
+        ]
+      },
+      {
+        "id": "recipient-blocked-kk",
+        "missed": [
+          "recipient"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "recipient-blocked-ru",
+        "missed": [],
+        "unneeded": [
+          "city",
+          "language",
+          "other",
+          "source"
+        ]
+      },
+      {
+        "id": "source-allowed-ru",
+        "missed": [],
+        "unneeded": [
+          "city",
+          "language",
+          "source"
+        ]
+      },
+      {
+        "id": "source-blocked-kk",
+        "missed": [
+          "source"
+        ],
+        "unneeded": []
+      },
+      {
+        "id": "source-blocked-ru",
+        "missed": [],
+        "unneeded": [
+          "language"
+        ]
+      }
+    ]
+  },
+  "delta": {
+    "exact": -2,
+    "tp": 0,
+    "fp": 5,
+    "fn": 0,
+    "precision": -0.017361111111111105,
+    "recall": 0.0
+  },
+  "transitions": {
+    "fixed": [],
+    "regressed": [
+      "budget-allowed-kk",
+      "budget-allowed-ru"
+    ],
+    "changed_still_wrong": [
+      "budget-blocked-kk",
+      "budget-blocked-ru",
+      "city-blocked-ru",
+      "duration-allowed-ru",
+      "recipient-allowed-ru",
+      "recipient-blocked-ru"
+    ]
+  },
+  "by_language": {
+    "kk": {
+      "baseline": {
+        "cases": 10,
+        "exact": 5,
+        "tp": 0,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "errors": [
+          {
+            "id": "budget-blocked-kk",
+            "missed": [
+              "budget"
+            ],
+            "unneeded": [
+              "city",
+              "language",
+              "other",
+              "source"
+            ]
+          },
+          {
+            "id": "city-blocked-kk",
+            "missed": [
+              "city"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "duration-blocked-kk",
+            "missed": [
+              "duration"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "recipient-blocked-kk",
+            "missed": [
+              "recipient"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "source-blocked-kk",
+            "missed": [
+              "source"
+            ],
+            "unneeded": []
+          }
+        ]
+      },
+      "candidate": {
+        "cases": 10,
+        "exact": 4,
+        "tp": 0,
+        "fp": 8,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "errors": [
+          {
+            "id": "budget-allowed-kk",
+            "missed": [],
+            "unneeded": [
+              "budget",
+              "city",
+              "duration",
+              "format",
+              "language",
+              "other",
+              "recipient",
+              "source"
+            ]
+          },
+          {
+            "id": "budget-blocked-kk",
+            "missed": [
+              "budget"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "city-blocked-kk",
+            "missed": [
+              "city"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "duration-blocked-kk",
+            "missed": [
+              "duration"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "recipient-blocked-kk",
+            "missed": [
+              "recipient"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "source-blocked-kk",
+            "missed": [
+              "source"
+            ],
+            "unneeded": []
+          }
+        ]
+      },
+      "delta": {
+        "exact": -1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "transitions": {
+        "fixed": [],
+        "regressed": [
+          "budget-allowed-kk"
+        ],
+        "changed_still_wrong": [
+          "budget-blocked-kk"
+        ]
+      }
+    },
+    "ru": {
+      "baseline": {
+        "cases": 10,
+        "exact": 1,
+        "tp": 3,
+        "fp": 20,
+        "fn": 2,
+        "precision": 0.13043478260869565,
+        "recall": 0.6,
+        "errors": [
+          {
+            "id": "budget-blocked-ru",
+            "missed": [
+              "budget"
+            ],
+            "unneeded": [
+              "city",
+              "language",
+              "source"
+            ]
+          },
+          {
+            "id": "city-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "city"
+            ]
+          },
+          {
+            "id": "city-blocked-ru",
+            "missed": [],
+            "unneeded": [
+              "source"
+            ]
+          },
+          {
+            "id": "duration-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "duration"
+            ]
+          },
+          {
+            "id": "duration-blocked-ru",
+            "missed": [
+              "duration"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "recipient-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "format",
+              "language",
+              "other",
+              "recipient",
+              "source"
+            ]
+          },
+          {
+            "id": "recipient-blocked-ru",
+            "missed": [],
+            "unneeded": [
+              "budget",
+              "city",
+              "language",
+              "other",
+              "source"
+            ]
+          },
+          {
+            "id": "source-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "city",
+              "language",
+              "source"
+            ]
+          },
+          {
+            "id": "source-blocked-ru",
+            "missed": [],
+            "unneeded": [
+              "language"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "cases": 10,
+        "exact": 0,
+        "tp": 3,
+        "fp": 21,
+        "fn": 2,
+        "precision": 0.125,
+        "recall": 0.6,
+        "errors": [
+          {
+            "id": "budget-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "city",
+              "language",
+              "source"
+            ]
+          },
+          {
+            "id": "budget-blocked-ru",
+            "missed": [
+              "budget"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "city-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "city"
+            ]
+          },
+          {
+            "id": "city-blocked-ru",
+            "missed": [],
+            "unneeded": [
+              "language",
+              "source"
+            ]
+          },
+          {
+            "id": "duration-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "city",
+              "duration",
+              "language",
+              "other",
+              "source"
+            ]
+          },
+          {
+            "id": "duration-blocked-ru",
+            "missed": [
+              "duration"
+            ],
+            "unneeded": []
+          },
+          {
+            "id": "recipient-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "language",
+              "source"
+            ]
+          },
+          {
+            "id": "recipient-blocked-ru",
+            "missed": [],
+            "unneeded": [
+              "city",
+              "language",
+              "other",
+              "source"
+            ]
+          },
+          {
+            "id": "source-allowed-ru",
+            "missed": [],
+            "unneeded": [
+              "city",
+              "language",
+              "source"
+            ]
+          },
+          {
+            "id": "source-blocked-ru",
+            "missed": [],
+            "unneeded": [
+              "language"
+            ]
+          }
+        ]
+      },
+      "delta": {
+        "exact": -1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": -0.0054347826086956486,
+        "recall": 0.0
+      },
+      "transitions": {
+        "fixed": [],
+        "regressed": [
+          "budget-allowed-ru"
+        ],
+        "changed_still_wrong": [
+          "budget-blocked-ru",
+          "city-blocked-ru",
+          "duration-allowed-ru",
+          "recipient-allowed-ru",
+          "recipient-blocked-ru"
+        ]
+      }
+    }
+  },
+  "by_pair": {
+    "baseline": {
+      "pairs": 10,
+      "counts": {
+        "both_exact": 1,
+        "ru_only": 0,
+        "kk_only": 4,
+        "neither_exact": 5
+      },
+      "pair_ids": {
+        "both_exact": [
+          "budget-allowed"
+        ],
+        "ru_only": [],
+        "kk_only": [
+          "city-allowed",
+          "duration-allowed",
+          "recipient-allowed",
+          "source-allowed"
+        ],
+        "neither_exact": [
+          "budget-blocked",
+          "city-blocked",
+          "duration-blocked",
+          "recipient-blocked",
+          "source-blocked"
+        ]
+      }
+    },
+    "candidate": {
+      "pairs": 10,
+      "counts": {
+        "both_exact": 0,
+        "ru_only": 0,
+        "kk_only": 4,
+        "neither_exact": 6
+      },
+      "pair_ids": {
+        "both_exact": [],
+        "ru_only": [],
+        "kk_only": [
+          "city-allowed",
+          "duration-allowed",
+          "recipient-allowed",
+          "source-allowed"
+        ],
+        "neither_exact": [
+          "budget-allowed",
+          "budget-blocked",
+          "city-blocked",
+          "duration-blocked",
+          "recipient-blocked",
+          "source-blocked"
+        ]
+      }
+    },
+    "delta": {
+      "both_exact": -1,
+      "ru_only": 0,
+      "kk_only": 0,
+      "neither_exact": 1
+    }
+  },
+  "regression_gate": {
+    "passed": false,
+    "regressions": [
+      {
+        "language": "kk",
+        "metric": "exact",
+        "delta": -1
+      },
+      {
+        "language": "kk",
+        "metric": "fp",
+        "delta": 4
+      },
+      {
+        "language": "ru",
+        "metric": "exact",
+        "delta": -1
+      },
+      {
+        "language": "ru",
+        "metric": "fp",
+        "delta": 1
+      }
+    ]
+  }
+}

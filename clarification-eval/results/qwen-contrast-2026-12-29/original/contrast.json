@@ -1,0 +1,161 @@
+{
+  "groups": {
+    "overall": {
+      "contrasts": 10,
+      "both_exact": 0,
+      "blocked_only_exact": 0,
+      "allowed_only_exact": 6,
+      "neither_exact": 4,
+      "target_detected_when_blocked": 3,
+      "target_requested_when_allowed": 4
+    },
+    "ru": {
+      "contrasts": 5,
+      "both_exact": 0,
+      "blocked_only_exact": 0,
+      "allowed_only_exact": 1,
+      "neither_exact": 4,
+      "target_detected_when_blocked": 3,
+      "target_requested_when_allowed": 4
+    },
+    "kk": {
+      "contrasts": 5,
+      "both_exact": 0,
+      "blocked_only_exact": 0,
+      "allowed_only_exact": 5,
+      "neither_exact": 0,
+      "target_detected_when_blocked": 0,
+      "target_requested_when_allowed": 0
+    }
+  },
+  "fully_exact_families": [],
+  "families": 5,
+  "rows": [
+    {
+      "family": "budget",
+      "language": "ru",
+      "blocked_id": "budget-blocked-ru",
+      "allowed_id": "budget-allowed-ru",
+      "blocked_slots": [
+        "city",
+        "language",
+        "source"
+      ],
+      "allowed_slots": [],
+      "outcome": "allowed_only_exact"
+    },
+    {
+      "family": "budget",
+      "language": "kk",
+      "blocked_id": "budget-blocked-kk",
+      "allowed_id": "budget-allowed-kk",
+      "blocked_slots": [
+        "city",
+        "language",
+        "other",
+        "source"
+      ],
+      "allowed_slots": [],
+      "outcome": "allowed_only_exact"
+    },
+    {
+      "family": "city",
+      "language": "ru",
+      "blocked_id": "city-blocked-ru",
+      "allowed_id": "city-allowed-ru",
+      "blocked_slots": [
+        "city",
+        "source"
+      ],
+      "allowed_slots": [
+        "city"
+      ],
+      "outcome": "neither_exact"
+    },
+    {
+      "family": "city",
+      "language": "kk",
+      "blocked_id": "city-blocked-kk",
+      "allowed_id": "city-allowed-kk",
+      "blocked_slots": [],
+      "allowed_slots": [],
+      "outcome": "allowed_only_exact"
+    },
+    {
+      "family": "duration",
+      "language": "ru",
+      "blocked_id": "duration-blocked-ru",
+      "allowed_id": "duration-allowed-ru",
+      "blocked_slots": [],
+      "allowed_slots": [
+        "duration"
+      ],
+      "outcome": "neither_exact"
+    },
+    {
+      "family": "duration",
+      "language": "kk",
+      "blocked_id": "duration-blocked-kk",
+      "allowed_id": "duration-allowed-kk",
+      "blocked_slots": [],
+      "allowed_slots": [],
+      "outcome": "allowed_only_exact"
+    },
+    {
+      "family": "recipient",
+      "language": "ru",
+      "blocked_id": "recipient-blocked-ru",
+      "allowed_id": "recipient-allowed-ru",
+      "blocked_slots": [
+        "budget",
+        "city",
+        "language",
+        "other",
+        "recipient",
+        "source"
+      ],
+      "allowed_slots": [
+        "format",
+        "language",
+        "other",
+        "recipient",
+        "source"
+      ],
+      "outcome": "neither_exact"
+    },
+    {
+      "family": "recipient",
+      "language": "kk",
+      "blocked_id": "recipient-blocked-kk",
+      "allowed_id": "recipient-allowed-kk",
+      "blocked_slots": [],
+      "allowed_slots": [],
+      "outcome": "allowed_only_exact"
+    },
+    {
+      "family": "source",
+      "language": "ru",
+      "blocked_id": "source-blocked-ru",
+      "allowed_id": "source-allowed-ru",
+      "blocked_slots": [
+        "language",
+        "source"
+      ],
+      "allowed_slots": [
+        "city",
+        "language",
+        "source"
+      ],
+      "outcome": "neither_exact"
+    },
+    {
+      "family": "source",
+      "language": "kk",
+      "blocked_id": "source-blocked-kk",
+      "allowed_id": "source-allowed-kk",
+      "blocked_slots": [],
+      "allowed_slots": [],
+      "outcome": "allowed_only_exact"
+    }
+  ]
+}

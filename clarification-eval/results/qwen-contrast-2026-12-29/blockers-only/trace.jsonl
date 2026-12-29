@@ -1,0 +1,20 @@
+{"id": "budget-blocked-ru", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 265, "completion_tokens": 6, "total_tokens": 271}}
+{"id": "budget-blocked-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 302, "completion_tokens": 6, "total_tokens": 308}}
+{"id": "budget-allowed-ru", "response": "{\"slots\": [\"source\", \"language\", \"city\", \"language\", \"source\", \"language\", \"source\", \"language\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 257, "completion_tokens": 28, "total_tokens": 285}}
+{"id": "budget-allowed-kk", "response": "{\"slots\": [\"city\", \"source\", \"language\", \"other\", \"recipient\", \"format\", \"duration\", \"budget\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 279, "completion_tokens": 28, "total_tokens": 307}}
+{"id": "source-blocked-ru", "response": "{\"slots\": [\"source\", \"language\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 260, "completion_tokens": 10, "total_tokens": 270}}
+{"id": "source-blocked-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 296, "completion_tokens": 6, "total_tokens": 302}}
+{"id": "source-allowed-ru", "response": "{\"slots\": [\"source\", \"language\", \"city\", \"source\", \"language\", \"source\", \"language\", \"source\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 259, "completion_tokens": 28, "total_tokens": 287}}
+{"id": "source-allowed-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 295, "completion_tokens": 6, "total_tokens": 301}}
+{"id": "recipient-blocked-ru", "response": "{\"slots\": [\"recipient\", \"language\", \"city\", \"source\", \"language\", \"other\", \"city\", \"language\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 262, "completion_tokens": 28, "total_tokens": 290}}
+{"id": "recipient-blocked-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 302, "completion_tokens": 6, "total_tokens": 308}}
+{"id": "recipient-allowed-ru", "response": "{\"slots\": [\"source\", \"language\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 255, "completion_tokens": 10, "total_tokens": 265}}
+{"id": "recipient-allowed-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 288, "completion_tokens": 6, "total_tokens": 294}}
+{"id": "city-blocked-ru", "response": "{\"slots\": [\"city\", \"source\", \"language\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 254, "completion_tokens": 13, "total_tokens": 267}}
+{"id": "city-blocked-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 285, "completion_tokens": 6, "total_tokens": 291}}
+{"id": "city-allowed-ru", "response": "{\"slots\": [\"city\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 252, "completion_tokens": 7, "total_tokens": 259}}
+{"id": "city-allowed-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 276, "completion_tokens": 6, "total_tokens": 282}}
+{"id": "duration-blocked-ru", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 266, "completion_tokens": 6, "total_tokens": 272}}
+{"id": "duration-blocked-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 299, "completion_tokens": 6, "total_tokens": 305}}
+{"id": "duration-allowed-ru", "response": "{\"slots\": [\"duration\", \"source\", \"language\", \"city\", \"other\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 257, "completion_tokens": 19, "total_tokens": 276}}
+{"id": "duration-allowed-kk", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 277, "completion_tokens": 6, "total_tokens": 283}}
