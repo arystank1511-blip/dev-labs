@@ -1,0 +1,6 @@
+{"id": "share_desktop", "description": "Inspect link permissions", "disposition": "explain"}
+{"id": "share_mobile", "description": "Inspect mobile share sheet", "disposition": "explain"}
+{"id": "print_desktop", "description": "Inspect print preview", "disposition": "explain"}
+{"id": "print_mobile", "description": "Inspect mobile printer selection", "disposition": "explain"}
+{"id": "restore_desktop", "description": "Review restore point before confirming", "disposition": "confirm"}
+{"id": "restore_mobile", "description": "Review mobile recovery menu before confirming", "disposition": "confirm"}

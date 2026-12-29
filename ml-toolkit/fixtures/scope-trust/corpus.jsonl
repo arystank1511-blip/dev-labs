@@ -1,0 +1,6 @@
+{"id": "share_desktop", "text": "Fictional PaperNest version 3 desktop: Inspect link permissions.", "family": "share", "platform": "desktop", "version": 3, "state": "active", "action": "share_desktop"}
+{"id": "share_mobile", "text": "Fictional PaperNest version 3 mobile: Inspect mobile share sheet.", "family": "share", "platform": "mobile", "version": 3, "state": "active", "action": "share_mobile"}
+{"id": "print_desktop", "text": "Fictional PaperNest version 3 desktop: Inspect print preview.", "family": "print", "platform": "desktop", "version": 3, "state": "active", "action": "print_desktop"}
+{"id": "print_mobile", "text": "Fictional PaperNest version 3 mobile: Inspect mobile printer selection.", "family": "print", "platform": "mobile", "version": 3, "state": "active", "action": "print_mobile"}
+{"id": "restore_desktop", "text": "Fictional PaperNest version 3 desktop: Review restore point before confirming.", "family": "restore", "platform": "desktop", "version": 3, "state": "active", "action": "restore_desktop"}
+{"id": "restore_mobile", "text": "Fictional PaperNest version 3 mobile: Review mobile recovery menu before confirming.", "family": "restore", "platform": "mobile", "version": 3, "state": "active", "action": "restore_mobile"}
