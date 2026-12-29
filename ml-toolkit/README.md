@@ -162,3 +162,17 @@ respectively get 12/24, 16/24, 18/24 exact decisions; wrong recommendations
 The narrow parser misses implicit tablet mentions and overreacts to negation
 or quoted old versions. These are synthetic author-designed cases, not
 independent validation. No action is executed.
+
+### Cross-lab offline release gate
+
+```sh
+python ml-toolkit/portfolio_release_check.py
+```
+
+This replays the PaperNest decision audit and reads the actual saved
+Qwen permission-sensitive capture via the clarification CLI. It applies
+explicit fixture-level checks to capture completeness, denominators,
+candidate regressions, wrong actions by language and contrast pairs.
+The current candidate intentionally fails (exit 1; 4/10 checks pass):
+successful capture alone does not make a model or policy safe to ship.
+Exit 2 means malformed inputs or tool failure. No deployment occurs.
