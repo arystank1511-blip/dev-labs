@@ -144,3 +144,21 @@ No actual action is executed.
 Supporting commands: `support_policy.py`, `support_rank_filter.py`,
 `support_triage_eval.py`. The saved E5 capture includes setup hashes and
 all nine ranks; the lexical methods are rerun locally.
+
+### Scope trust decision audit (PaperNest)
+
+Run from the repository root with a fresh output directory:
+
+```sh
+python ml-toolkit/scope_trust_demo.py /tmp/papernest-scope-report
+```
+
+Open `index.html` to filter the 24 fictional RU/KK tickets by method,
+language and outcome. The report uses complete candidate pools, supplied
+intent families and structured observations, not retrieval or extraction
+accuracy. On this diagnostic challenge, text-first/structured-first/provenance
+respectively get 12/24, 16/24, 18/24 exact decisions; wrong recommendations
+8, 8, 2; needless questions 0, 0, 4; missed required questions 10, 8, 2.
+The narrow parser misses implicit tablet mentions and overreacts to negation
+or quoted old versions. These are synthetic author-designed cases, not
+independent validation. No action is executed.
