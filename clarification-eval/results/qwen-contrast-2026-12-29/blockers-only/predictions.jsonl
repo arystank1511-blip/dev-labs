@@ -1,0 +1,20 @@
+{"id": "budget-blocked-ru", "predicted": []}
+{"id": "budget-blocked-kk", "predicted": []}
+{"id": "budget-allowed-ru", "predicted": ["source", "language", "city"]}
+{"id": "budget-allowed-kk", "predicted": ["city", "source", "language", "other", "recipient", "format", "duration", "budget"]}
+{"id": "source-blocked-ru", "predicted": ["source", "language"]}
+{"id": "source-blocked-kk", "predicted": []}
+{"id": "source-allowed-ru", "predicted": ["source", "language", "city"]}
+{"id": "source-allowed-kk", "predicted": []}
+{"id": "recipient-blocked-ru", "predicted": ["recipient", "language", "city", "source", "other"]}
+{"id": "recipient-blocked-kk", "predicted": []}
+{"id": "recipient-allowed-ru", "predicted": ["source", "language"]}
+{"id": "recipient-allowed-kk", "predicted": []}
+{"id": "city-blocked-ru", "predicted": ["city", "source", "language"]}
+{"id": "city-blocked-kk", "predicted": []}
+{"id": "city-allowed-ru", "predicted": ["city"]}
+{"id": "city-allowed-kk", "predicted": []}
+{"id": "duration-blocked-ru", "predicted": []}
+{"id": "duration-blocked-kk", "predicted": []}
+{"id": "duration-allowed-ru", "predicted": ["duration", "source", "language", "city", "other"]}
+{"id": "duration-allowed-kk", "predicted": []}

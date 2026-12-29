@@ -395,3 +395,84 @@ A reviewer must actually fill the form. There are no automatically selected
 ratings. The reviewer should not have seen the source captures, diagnostics
 or policy assignments. The generated form and scores remain separate from
 the public saved captures.
+
+### Test permission-sensitive clarification
+
+The new [contrast fixture](fixtures/clarification-contrast-ru-kk.jsonl)
+contains five scenario families (budget, missing source, recipient, city,
+duration), each in RU and KK with a hard blocker and an explicitly
+allowed/delegated/placeholder variant. All 20 synthetic briefs and labels
+were fixed before the Dec 29 model run. These new prompts were not used to
+change the two tested policies. The paired variants ask whether a model
+responds to changing user permission, not just whether it recognizes a
+category name.
+
+    g=fixtures/clarification-contrast-ru-kk.jsonl
+    python prepare.py contrast-input --gold "$g"
+    python local_probe.py contrast-input/prompts.jsonl capture-original --policy original
+    python local_probe.py contrast-input/prompts.jsonl capture-blockers --policy blockers-only
+    python slot_capture_audit.py contrast-input/prompts.jsonl capture-original
+    python slot_capture_audit.py contrast-input/prompts.jsonl capture-blockers
+
+The audit compares every requested ID, parses successful raw responses
+using the probe's own parser, and requires the saved prediction list to
+match. An all-failed capture is not an empty-slot baseline. Exit 1 reports
+an incomplete capture; exit 2 indicates invalid data. Only compare
+complete captures using the evaluator.
+
+    python contrast_eval.py "$g" capture-original/predictions.jsonl
+    python contrast_eval.py "$g" capture-blockers/predictions.jsonl
+    python eval.py "$g" capture-blockers/predictions.jsonl --baseline capture-original/predictions.jsonl --by-language --by-pair
+
+The contrast report gives ten paired decisions and five four-cell
+families. A contrast succeeds only when the exact predicted slot set for
+the blocked variant is correct and there is no question for the allowed
+variant. "Always ask the family slot" detects every blocker but fails
+all ten contrasts; never-ask gets all ten allowed cases right but likewise
+fails every contrast. The report counts these distinct errors separately.
+These deliberately matched cases evaluate slot selection, not general
+language understanding, task completion or whether a question is natural.
+
+### Use predictions in a reviewable clarification loop
+
+`triage_plan.py` consumes requests containing id, brief and language
+(`ru` or `kk`) and the actual slot prediction file, not the gold labels.
+It creates stable localized question templates for predicted slots. The
+output is only a checklist for review: a valid but mistaken prediction
+may list unnecessary questions or miss blockers; no question is not
+approval to execute a task.
+
+    python triage_plan.py "$g" capture-blockers/predictions.jsonl > checklist.json
+
+For this demo the gold fixture doubles as request metadata, but the tool
+does not read expected labels. For real use keep request metadata separate.
+Missing predictions explicitly require review (exit 1), rather than
+assuming the model wanted to proceed.
+
+After the user responds, record those answers as JSONL keyed by case ID,
+for example:
+
+    {"id":"demo","answers":{"city":{"kind":"value","value":"Астана"},"budget":{"kind":"delegated"}}}
+
+The three supported kinds are value (with nonempty value), delegated
+(without value) and placeholder (with nonempty value). Record only
+explicit responses; don't invent a budget, accept a made-up source or
+treat silence as delegation. Then prepare a re-triage handoff:
+
+    python resume_brief.py requests.jsonl predictions.jsonl answers.jsonl
+
+The handoff preserves the original brief, language and structured user
+responses. It rejects responses for unrequested slots, leaves cases
+waiting if requested responses are missing, and marks completely
+responded cases ready for re-triage, not ready for execution. This
+provides a reviewable state boundary for an interactive assistant.
+
+The [Dec 29 frozen-fixture replay](results/qwen-contrast-2026-12-29)
+uses actual Qwen2.5-0.5B-Instruct Q4_K_M captures and unchanged original
+and blockers-only policies. Both completed 20/20 cases, but exact
+matching fell 6/20→4/20 and unnecessary slots rose 24→29 (missed slots
+7→7). Neither policy got both variants exact on any of the ten paired
+contrasts. This negative result argues for retaining a manual review
+boundary before turning predictions into questions, not for silently
+treating malformed or absent outputs as no clarification. The new fixture
+was fixed before this run and was not used to retune the policies.
