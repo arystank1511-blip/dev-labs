@@ -476,3 +476,80 @@ contrasts. This negative result argues for retaining a manual review
 boundary before turning predictions into questions, not for silently
 treating malformed or absent outputs as no clarification. The new fixture
 was fixed before this run and was not used to retune the policies.
+
+### Review, correct and re-triage a clarification queue
+
+The slot predictor is not the authority on which questions are required.
+The Dec 29 replay found missed blockers and needless questions on both
+tested policies. The workflow below gives an operator a practical review
+boundary; no answer is invented and no task execution is implied.
+
+    python slot_review.py requests.jsonl predictions.jsonl --output queue.jsonl
+    python slot_review_form.py queue.jsonl review.html
+
+The queue contains the original brief, language, proposed slots and a
+fingerprint of the request/proposal. Unavailable predictions remain
+distinct from genuine empty predictions. Open the standalone HTML file
+locally. Select the slots that actually block the task, explain changes
+(or a manual decision for an unavailable prediction), and mark only
+reviewed cases confirmed. Proposal checkboxes can start selected, but
+confirmation always starts unchecked. Export explicitly confirmed
+decisions as JSONL; an earlier valid decision file can be imported to
+restore partial progress. No network, external assets or browser storage
+are used. Import checks all rows before modifying the form.
+
+    python slot_review.py requests.jsonl predictions.jsonl --decisions decisions.jsonl --output reviewed.jsonl
+    python triage_plan.py requests.jsonl reviewed.jsonl
+
+The validator rejects stale fingerprints when the brief, language or
+model proposal changes. Editing or manually filling a missing proposal
+requires a reason. A partial decision file exports only reviewed
+predictions and exits 1 with pending IDs, while invalid data exits 2.
+The checklist marks unreviewed cases as missing predictions. A human
+review is an explicit slot decision, not proof of authorization.
+
+After collecting the actual user's responses, keep them separate from
+initial requests and reviewed predictions:
+
+    python resume_brief.py requests.jsonl reviewed.jsonl answers.jsonl > handoff.json
+    python retriage_pack.py handoff.json second-pack
+    python local_probe.py second-pack/prompts.jsonl second-probe --policy original
+    python slot_capture_audit.py second-pack/prompts.jsonl second-probe
+    python retriage_review.py handoff.json second-pack second-probe/predictions.jsonl
+    python slot_review.py second-pack/requests.jsonl second-probe/predictions.jsonl --output second-queue.jsonl
+    python slot_review_form.py second-queue.jsonl second-review.html
+
+Only cases with complete explicit responses are packed for a second
+triage. The model-compatible user message contains a JSON object with
+the exact original request and structured responses. It does not
+contain scoring labels or automatic approval. A separate manifest lists
+excluded cases and SHA256 fingerprints of prepared user messages; the
+review report rebuilds the pack to reject changes in the handoff. Partial
+packs exit 1; if no cases were exported, do not run model inference.
+Use the second capture audit to verify completeness. The manifest is
+a consistency check, not cryptographic proof that a model actually saw
+the message; retain raw captures and run configuration.
+
+The second review distinguishes repeated answered slots, newly requested
+slots, missing predictions and excluded cases. A repeated slot may be
+a valid clarification if the user's answer was insufficient; review
+rather than automatically discarding it. Even an empty new prediction
+must be reviewed; every result remains advisory. The structured-message
+format is a transport experiment, not a measured policy improvement.
+
+Run a self-contained, offline, one-command workflow example:
+
+    python workflow_demo.py workflow-example
+
+Open `workflow-example/first-review.html` and
+`workflow-example/second-review.html`. The example uses **fictional,
+handwritten controls**, not generated predictions, real user answers
+or real reviewer ratings. Four requests demonstrate a wrong proposal
+corrected by an explicit mock review, a missing capture manually
+reviewed, a legitimate no-question case, and an unreviewed case. Three
+are marked reviewed in the saved mock decision file; two reach the
+second triage, one waits for an answer and one remains unreviewed. The
+second mock capture requests an already-answered slot and a new slot
+for inspection. No model is required and nothing executes the original
+tasks. The saved HTML forms still start with zero confirmed decisions;
+import the supplied mock decisions only to exercise the interface.
