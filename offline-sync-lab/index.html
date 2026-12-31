@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Sync Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><p class="eyebrow">DEV LABS / FRONTEND SYSTEMS</p><h1>Offline sync, explained.</h1><p>A fictional note editor with a mock server. See how queued changes survive a lost response or a version conflict.</p></header>
+<section class="panel"><div class="heading"><h2>01 / Edit locally</h2><span id="storage" role="status"></span></div>
+<label for="draft">Draft note</label><textarea id="draft" maxlength="2000" rows="3">Test note</textarea>
+<div class="actions"><button id="queue">Queue draft</button><button id="remote" class="secondary">Simulate remote edit</button></div>
+<div class="actions"><button id="sync">Sync</button><button id="lost" class="secondary">Lose response once</button><button id="offline" class="secondary">Offline attempt</button></div>
+<p id="error" role="alert"></p></section>
+<section class="grid" aria-label="State comparison"><article class="panel"><p class="eyebrow">LOCAL VIEW</p><h2 id="local-version"></h2><p id="local-text" class="note"></p></article>
+<article class="panel"><p class="eyebrow">MOCK SERVER</p><h2 id="server-version"></h2><p id="server-text" class="note"></p></article></section>
+<section class="panel"><div class="heading"><h2>02 / Pending operations</h2><span id="count"></span></div><ol id="pending"></ol><button id="resolve" class="secondary" disabled>Discard local edits and accept server</button><p class="muted">Discard is explicit; blocked operations never silently overwrite remote changes.</p></section>
+<section class="panel"><h2>03 / Last action</h2><pre id="events" aria-live="polite"></pre><button id="reset" class="secondary">Reset fictional demo</button></section>
+<footer>Local browser storage only. No real API, authentication, multi-tab coordination or production delivery guarantee.</footer>
+</main><script type="module" src="app.js"></script></body></html>
