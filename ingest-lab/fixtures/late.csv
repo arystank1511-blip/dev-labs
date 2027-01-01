@@ -1,0 +1,3 @@
+event_id,sku,effective_at,delta,reason
+a2,ceramic,2027-01-01T09:00:00Z,-3,sale
+a3,ceramic,2027-01-01T08:30:00Z,2,correction
