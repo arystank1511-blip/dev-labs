@@ -7,6 +7,7 @@ the user's response may not resolve the issue. Never authorize execution.
 import argparse
 from collections import Counter
 import json
+from strict_json import loads
 from pathlib import Path
 
 from local_probe import VOCAB,load_prompts
@@ -54,7 +55,7 @@ def main():
     try:
         prompt_path=args.pack/"prompts.jsonl"
         prompts=load_prompts(prompt_path) if prompt_path.read_text(encoding="utf-8").strip() else []
-        report=inspect(json.loads(args.handoff.read_text(encoding="utf-8")),prompts,
+        report=inspect(loads(args.handoff.read_text(encoding="utf-8")),prompts,
                        read_rows(args.pack/"manifest.jsonl"),optional(args.predictions))
     except (OSError,ValueError,TypeError,AttributeError) as exc:
         p.exit(2,f"{exc}\n")

@@ -1,6 +1,7 @@
 """Export label-free prompts and a deterministic no-clarification baseline."""
 import argparse
 import json
+from strict_json import loads
 from pathlib import Path
 
 from eval import language_breakdown, load, score
@@ -20,7 +21,7 @@ def prepare(gold, out):
     prompts = []
     for line in gold.read_text(encoding="utf-8").splitlines():
         if line.strip():
-            row = json.loads(line)
+            row = loads(line)
             brief = row.get("brief")
             if not isinstance(brief, str) or not brief.strip():
                 raise ValueError(f"case {row['id']!r} requires a nonempty brief")
