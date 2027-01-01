@@ -1,0 +1,6 @@
+{"id":"ru-timer","language":"ru","text":"Таймер пауза","relevant":["ru1","ru2"],"facts":[{"id":"duration","sources":["ru1"],"accepted":["пять минут"],"forbidden":["десять минут"]},{"id":"record","sources":["ru2"],"accepted":["в тетрадь"],"forbidden":["в телефон"]}]}
+{"id":"ru-plan","language":"ru","text":"План задачи","relevant":["ru3"],"facts":[{"id":"count","sources":["ru3"],"accepted":["три задачи"],"forbidden":["две задачи"]}]}
+{"id":"ru-check","language":"ru","text":"проверьте","relevant":["ru4"],"facts":[{"id":"object","sources":["ru4"],"accepted":["формулу"],"forbidden":[]}]}
+{"id":"kk-timer","language":"kk","text":"Таймерді үзіліс","relevant":["kk1","kk2"],"facts":[{"id":"duration","sources":["kk1"],"accepted":["бес минутқа"],"forbidden":["он минутқа"]},{"id":"record","sources":["kk2"],"accepted":["дәптерге"],"forbidden":["телефонға"]}]}
+{"id":"kk-plan","language":"kk","text":"Жоспар есеп","relevant":["kk3"],"facts":[{"id":"count","sources":["kk3"],"accepted":["үш есеп"],"forbidden":["екі есеп"]}]}
+{"id":"kk-check","language":"kk","text":"тексер","relevant":["kk4"],"facts":[{"id":"object","sources":["kk4"],"accepted":["формуланы"],"forbidden":[]}]}

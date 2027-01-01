@@ -1,0 +1,12 @@
+{"id":"ru1","media_id":"ru-lesson-a","start_ms":0,"end_ms":4000,"reference":"Таймер поставьте на пять минут","hypothesis":"Таймер поставьте на десять минут"}
+{"id":"ru2","media_id":"ru-lesson-a","start_ms":4100,"end_ms":8000,"reference":"После паузы запишите результат в тетрадь","hypothesis":"После паузы запишите результат в тетрадь"}
+{"id":"ru3","media_id":"ru-lesson-a","start_ms":8100,"end_ms":12000,"reference":"План включает три задачи","hypothesis":"План включает три задачи"}
+{"id":"ru4","media_id":"ru-lesson-a","start_ms":12100,"end_ms":16000,"reference":"Сначала проверьте формулу","hypothesis":"Сначала сверьте формулу"}
+{"id":"ru5","media_id":"ru-lesson-b","start_ms":0,"end_ms":4000,"reference":"Таймер показывает секунды","hypothesis":"Таймер показывает секунды"}
+{"id":"ru6","media_id":"ru-lesson-b","start_ms":4100,"end_ms":8000,"reference":"Заголовок: решение дробями","hypothesis":"Заголовок: решение дробями"}
+{"id":"kk1","media_id":"kk-lesson-a","start_ms":0,"end_ms":4000,"reference":"Таймерді бес минутқа қой","hypothesis":"Таймерді он минутқа қой"}
+{"id":"kk2","media_id":"kk-lesson-a","start_ms":4100,"end_ms":8000,"reference":"Үзілістен соң нәтижені дәптерге жаз","hypothesis":"Үзілістен соң нәтижені дәптерге жаз"}
+{"id":"kk3","media_id":"kk-lesson-a","start_ms":8100,"end_ms":12000,"reference":"Жоспарда үш есеп бар","hypothesis":"Жоспарда үш есеп бар"}
+{"id":"kk4","media_id":"kk-lesson-a","start_ms":12100,"end_ms":16000,"reference":"Алдымен формуланы тексер","hypothesis":"Алдымен формуланы қара"}
+{"id":"kk5","media_id":"kk-lesson-b","start_ms":0,"end_ms":4000,"reference":"Таймер секундтарды көрсетеді","hypothesis":"Таймер секундтарды көрсетеді"}
+{"id":"kk6","media_id":"kk-lesson-b","start_ms":4100,"end_ms":8000,"reference":"Тақырып: бөлшек арқылы шешу","hypothesis":"Тақырып: бөлшек арқылы шешу"}
