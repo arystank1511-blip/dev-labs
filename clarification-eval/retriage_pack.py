@@ -7,6 +7,7 @@ This is a transport contract, not an evaluated prompt-policy gain.
 import argparse
 import hashlib
 import json
+from strict_json import loads
 from pathlib import Path
 
 from local_probe import VOCAB
@@ -62,7 +63,7 @@ def main():
     p.add_argument("output",type=Path)
     args=p.parse_args()
     try:
-        handoff=json.loads(args.handoff.read_text(encoding="utf-8"))
+        handoff=loads(args.handoff.read_text(encoding="utf-8"))
         prompts,manifest=pack(handoff)
         languages={row["id"]:row["language"] for row in handoff["rows"]}
         args.output.mkdir()

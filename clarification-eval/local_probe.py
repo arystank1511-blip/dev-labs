@@ -2,6 +2,7 @@
 import argparse
 from dataclasses import dataclass
 import json
+from strict_json import loads
 from pathlib import Path
 import urllib.request
 
@@ -38,7 +39,7 @@ def load_prompts(path):
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        row = json.loads(line)
+        row = loads(line)
         if not isinstance(row, dict) or set(row) != {"id", "brief"}:
             raise ValueError("expected a label-free id/brief row from prepare.py")
         key, brief = row["id"], row["brief"]
@@ -67,7 +68,7 @@ def payload(brief, policy):
 
 
 def parse(raw):
-    row = json.loads(raw)
+    row = loads(raw)
     if not isinstance(row, dict) or set(row) != {"slots"}:
         raise ValueError("expected a single slots key")
     slots = row["slots"]

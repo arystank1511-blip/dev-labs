@@ -1,6 +1,7 @@
 """Capture final prompts from a local model, without sending scoring labels."""
 import argparse
 import json
+from strict_json import loads
 from pathlib import Path
 
 from local_probe import load_prompts, request, record_completion
@@ -69,7 +70,7 @@ def payload(brief, policy, max_tokens=256):
 
 
 def parse(raw):
-    result = json.loads(raw)
+    result = loads(raw)
     if not isinstance(result, dict) or set(result) != {"prompt"}:
         raise ValueError("expected exactly one prompt key")
     prompt = result["prompt"]

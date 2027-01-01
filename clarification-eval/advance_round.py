@@ -6,6 +6,7 @@ excluded and retain their earlier data in the report. Never execute a task.
 """
 import argparse
 import json
+from strict_json import loads
 from pathlib import Path
 
 from retriage_pack import pack
@@ -69,8 +70,8 @@ def main():
     p.add_argument("--output",required=True,type=Path)
     args=p.parse_args()
     try:
-        result=advance(json.loads(args.previous.read_text(encoding="utf-8")),
-                       json.loads(args.current.read_text(encoding="utf-8")),
+        result=advance(loads(args.previous.read_text(encoding="utf-8")),
+                       loads(args.current.read_text(encoding="utf-8")),
                        optional(args.corrections) if args.corrections else {})
         args.output.mkdir()
         if result["next_handoff"]:

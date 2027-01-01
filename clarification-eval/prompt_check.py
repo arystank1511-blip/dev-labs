@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import json
+from strict_json import loads
 from pathlib import Path
 import re
 import sys
@@ -92,9 +93,9 @@ def read_rows(path):
         if not line.strip():
             continue
         try:
-            row = json.loads(line)
-        except json.JSONDecodeError as error:
-            raise ValueError(f"{path}:{number}: {error.msg}") from error
+            row = loads(line)
+        except ValueError as error:
+            raise ValueError(f"{path}:{number}: {error}") from error
         key = row.get("id") if isinstance(row, dict) else None
         if not isinstance(key, str) or not key.strip() or key in rows:
             raise ValueError(f"{path}:{number}: invalid or duplicate id")

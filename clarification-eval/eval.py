@@ -1,5 +1,6 @@
 import argparse
 import json
+from strict_json import loads
 from pathlib import Path
 
 
@@ -9,7 +10,7 @@ def load(path, fields, languages=None, pairs=None):
         if not line.strip():
             continue
         try:
-            row = json.loads(line)
+            row = loads(line)
             if not isinstance(row, dict):
                 raise ValueError("expected an object")
             key = row.get("id")
