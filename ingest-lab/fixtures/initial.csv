@@ -1,0 +1,4 @@
+event_id,sku,effective_at,delta,reason
+a1,ceramic,2027-01-01T08:00:00Z,10,receipt
+a2,ceramic,2027-01-01T09:00:00Z,-3,sale
+b1,paper,2027-01-01T08:00:00Z,4,receipt
