@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 from prompt_check import read_rows
+from retriage_view import render_brief
 from triage_plan import QUESTIONS
 
 STYLE="""
@@ -63,7 +64,7 @@ def render(rows):
                 not isinstance(fp,str) or not re.fullmatch(r"[0-9a-f]{64}",fp) or
                 not isinstance(questions,list) or not questions):
             raise ValueError(f"{key}: invalid answer queue")
-        parts.append(f'<article data-id="{escape(key,quote=True)}" data-fingerprint="{fp}"><h2>{escape(key)}</h2><pre>{escape(brief)}</pre>')
+        parts.append(f'<article data-id="{escape(key,quote=True)}" data-fingerprint="{fp}"><h2>{escape(key)}</h2>{render_brief(brief,lang)}')
         seen=set()
         labels=LABELS[lang]
         for question in questions:
