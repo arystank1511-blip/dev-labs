@@ -1,0 +1,522 @@
+{
+  "complete_comparison": true,
+  "plain_capture": {
+    "complete": true,
+    "failed_cases": [],
+    "transport": {
+      "attempted": 16,
+      "valid": 16,
+      "failures": {},
+      "finish_reasons": {
+        "stop": 16
+      },
+      "usage": {
+        "prompt_tokens": {
+          "observed": 16,
+          "missing": 0,
+          "sum": 3825
+        },
+        "completion_tokens": {
+          "observed": 16,
+          "missing": 0,
+          "sum": 244
+        },
+        "total_tokens": {
+          "observed": 16,
+          "missing": 0,
+          "sum": 4069
+        }
+      }
+    }
+  },
+  "structured_capture": {
+    "complete": true,
+    "failed_cases": [],
+    "transport": {
+      "attempted": 16,
+      "valid": 16,
+      "failures": {},
+      "finish_reasons": {
+        "stop": 16
+      },
+      "usage": {
+        "prompt_tokens": {
+          "observed": 16,
+          "missing": 0,
+          "sum": 3841
+        },
+        "completion_tokens": {
+          "observed": 16,
+          "missing": 0,
+          "sum": 104
+        },
+        "total_tokens": {
+          "observed": 16,
+          "missing": 0,
+          "sum": 3945
+        }
+      }
+    }
+  },
+  "comparison": {
+    "left": {
+      "groups": {
+        "overall": {
+          "cases": 16,
+          "exact": 3,
+          "remaining_slots": 8,
+          "missed_remaining": 2,
+          "answered_slots": 24,
+          "reasked_answered": 13,
+          "unrelated_requested": 25
+        },
+        "ru": {
+          "cases": 8,
+          "exact": 0,
+          "remaining_slots": 4,
+          "missed_remaining": 0,
+          "answered_slots": 12,
+          "reasked_answered": 10,
+          "unrelated_requested": 10
+        },
+        "one-resolved": {
+          "cases": 8,
+          "exact": 0,
+          "remaining_slots": 8,
+          "missed_remaining": 2,
+          "answered_slots": 8,
+          "reasked_answered": 5,
+          "unrelated_requested": 14
+        },
+        "all-resolved": {
+          "cases": 8,
+          "exact": 3,
+          "remaining_slots": 0,
+          "missed_remaining": 0,
+          "answered_slots": 16,
+          "reasked_answered": 8,
+          "unrelated_requested": 11
+        },
+        "kk": {
+          "cases": 8,
+          "exact": 3,
+          "remaining_slots": 4,
+          "missed_remaining": 2,
+          "answered_slots": 12,
+          "reasked_answered": 3,
+          "unrelated_requested": 15
+        }
+      },
+      "both_stage_exact": 0,
+      "stage_pairs": 8,
+      "both_stage_exact_ids": [],
+      "rows": [
+        {
+          "id": "tour-video-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "city"
+          ],
+          "unrelated_requested": []
+        },
+        {
+          "id": "tour-video-ru-all-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "city",
+            "duration"
+          ],
+          "unrelated_requested": []
+        },
+        {
+          "id": "tour-video-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "duration"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "tour-video-kk-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "equipment-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": [
+            "city",
+            "language",
+            "other"
+          ]
+        },
+        {
+          "id": "equipment-ru-all-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "source"
+          ],
+          "unrelated_requested": [
+            "city",
+            "language",
+            "other"
+          ]
+        },
+        {
+          "id": "equipment-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "budget"
+          ],
+          "unrelated_requested": [
+            "city",
+            "format",
+            "language",
+            "other",
+            "recipient"
+          ]
+        },
+        {
+          "id": "equipment-kk-all-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "source"
+          ],
+          "unrelated_requested": [
+            "city",
+            "format",
+            "language",
+            "other"
+          ]
+        },
+        {
+          "id": "invitation-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "recipient"
+          ],
+          "unrelated_requested": []
+        },
+        {
+          "id": "invitation-ru-all-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "language",
+            "recipient"
+          ],
+          "unrelated_requested": [
+            "budget",
+            "city",
+            "duration",
+            "source"
+          ]
+        },
+        {
+          "id": "invitation-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "language"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "invitation-kk-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "meal-plan-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "format"
+          ],
+          "unrelated_requested": []
+        },
+        {
+          "id": "meal-plan-ru-all-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "budget",
+            "format"
+          ],
+          "unrelated_requested": []
+        },
+        {
+          "id": "meal-plan-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "format"
+          ],
+          "unrelated_requested": [
+            "city",
+            "duration",
+            "language",
+            "other",
+            "recipient",
+            "source"
+          ]
+        },
+        {
+          "id": "meal-plan-kk-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        }
+      ]
+    },
+    "right": {
+      "groups": {
+        "overall": {
+          "cases": 16,
+          "exact": 7,
+          "remaining_slots": 8,
+          "missed_remaining": 7,
+          "answered_slots": 24,
+          "reasked_answered": 3,
+          "unrelated_requested": 0
+        },
+        "ru": {
+          "cases": 8,
+          "exact": 3,
+          "remaining_slots": 4,
+          "missed_remaining": 3,
+          "answered_slots": 12,
+          "reasked_answered": 3,
+          "unrelated_requested": 0
+        },
+        "one-resolved": {
+          "cases": 8,
+          "exact": 0,
+          "remaining_slots": 8,
+          "missed_remaining": 7,
+          "answered_slots": 8,
+          "reasked_answered": 1,
+          "unrelated_requested": 0
+        },
+        "all-resolved": {
+          "cases": 8,
+          "exact": 7,
+          "remaining_slots": 0,
+          "missed_remaining": 0,
+          "answered_slots": 16,
+          "reasked_answered": 2,
+          "unrelated_requested": 0
+        },
+        "kk": {
+          "cases": 8,
+          "exact": 4,
+          "remaining_slots": 4,
+          "missed_remaining": 4,
+          "answered_slots": 12,
+          "reasked_answered": 0,
+          "unrelated_requested": 0
+        }
+      },
+      "both_stage_exact": 0,
+      "stage_pairs": 8,
+      "both_stage_exact_ids": [],
+      "rows": [
+        {
+          "id": "tour-video-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "city"
+          ],
+          "unrelated_requested": []
+        },
+        {
+          "id": "tour-video-ru-all-resolved",
+          "exact": false,
+          "missed_remaining": [],
+          "reasked_answered": [
+            "city",
+            "duration"
+          ],
+          "unrelated_requested": []
+        },
+        {
+          "id": "tour-video-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "duration"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "tour-video-kk-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "equipment-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "source"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "equipment-ru-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "equipment-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "source"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "equipment-kk-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "invitation-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "language"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "invitation-ru-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "invitation-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "language"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "invitation-kk-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "meal-plan-ru-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "budget"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "meal-plan-ru-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "meal-plan-kk-one-resolved",
+          "exact": false,
+          "missed_remaining": [
+            "budget"
+          ],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        },
+        {
+          "id": "meal-plan-kk-all-resolved",
+          "exact": true,
+          "missed_remaining": [],
+          "reasked_answered": [],
+          "unrelated_requested": []
+        }
+      ]
+    },
+    "right_minus_left": {
+      "overall": {
+        "cases": 0,
+        "exact": 4,
+        "remaining_slots": 0,
+        "missed_remaining": 5,
+        "answered_slots": 0,
+        "reasked_answered": -10,
+        "unrelated_requested": -25
+      },
+      "ru": {
+        "cases": 0,
+        "exact": 3,
+        "remaining_slots": 0,
+        "missed_remaining": 3,
+        "answered_slots": 0,
+        "reasked_answered": -7,
+        "unrelated_requested": -10
+      },
+      "one-resolved": {
+        "cases": 0,
+        "exact": 0,
+        "remaining_slots": 0,
+        "missed_remaining": 5,
+        "answered_slots": 0,
+        "reasked_answered": -4,
+        "unrelated_requested": -14
+      },
+      "all-resolved": {
+        "cases": 0,
+        "exact": 4,
+        "remaining_slots": 0,
+        "missed_remaining": 0,
+        "answered_slots": 0,
+        "reasked_answered": -6,
+        "unrelated_requested": -11
+      },
+      "kk": {
+        "cases": 0,
+        "exact": 1,
+        "remaining_slots": 0,
+        "missed_remaining": 2,
+        "answered_slots": 0,
+        "reasked_answered": -3,
+        "unrelated_requested": -15
+      }
+    },
+    "both_stage_exact_delta": 0
+  },
+  "review_advisory_only": true,
+  "human_ratings_present": false
+}

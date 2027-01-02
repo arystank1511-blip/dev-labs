@@ -1,0 +1,16 @@
+{"id": "tour-video-ru-one-resolved", "predicted": ["city", "duration"]}
+{"id": "tour-video-ru-all-resolved", "predicted": ["city", "duration"]}
+{"id": "tour-video-kk-one-resolved", "predicted": []}
+{"id": "tour-video-kk-all-resolved", "predicted": []}
+{"id": "equipment-ru-one-resolved", "predicted": ["city", "source", "language", "other"]}
+{"id": "equipment-ru-all-resolved", "predicted": ["source", "language", "city", "other"]}
+{"id": "equipment-kk-one-resolved", "predicted": ["budget", "city", "source", "language", "recipient", "format", "other"]}
+{"id": "equipment-kk-all-resolved", "predicted": ["city", "source", "language", "other", "format"]}
+{"id": "invitation-ru-one-resolved", "predicted": ["recipient", "language"]}
+{"id": "invitation-ru-all-resolved", "predicted": ["recipient", "language", "city", "source", "duration", "budget"]}
+{"id": "invitation-kk-one-resolved", "predicted": []}
+{"id": "invitation-kk-all-resolved", "predicted": []}
+{"id": "meal-plan-ru-one-resolved", "predicted": ["format", "budget"]}
+{"id": "meal-plan-ru-all-resolved", "predicted": ["format", "budget"]}
+{"id": "meal-plan-kk-one-resolved", "predicted": ["city", "source", "language", "format", "other", "recipient", "duration", "budget"]}
+{"id": "meal-plan-kk-all-resolved", "predicted": []}

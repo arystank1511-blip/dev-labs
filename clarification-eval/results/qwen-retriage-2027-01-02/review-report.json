@@ -1,0 +1,112 @@
+{
+  "advisory_only": true,
+  "counts": {
+    "review_questions": 2,
+    "review_no_questions": 14
+  },
+  "rows": [
+    {
+      "id": "tour-video-ru-one-resolved",
+      "state": "review_questions",
+      "repeated_answered_slots": [
+        "city"
+      ],
+      "new_slots": [
+        "duration"
+      ]
+    },
+    {
+      "id": "tour-video-ru-all-resolved",
+      "state": "review_questions",
+      "repeated_answered_slots": [
+        "city",
+        "duration"
+      ],
+      "new_slots": []
+    },
+    {
+      "id": "tour-video-kk-one-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "tour-video-kk-all-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "equipment-ru-one-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "equipment-ru-all-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "equipment-kk-one-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "equipment-kk-all-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "invitation-ru-one-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "invitation-ru-all-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "invitation-kk-one-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "invitation-kk-all-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "meal-plan-ru-one-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "meal-plan-ru-all-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "meal-plan-kk-one-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    },
+    {
+      "id": "meal-plan-kk-all-resolved",
+      "state": "review_no_questions",
+      "repeated_answered_slots": [],
+      "new_slots": []
+    }
+  ]
+}

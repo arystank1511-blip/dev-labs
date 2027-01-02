@@ -1,0 +1,16 @@
+{"id": "tour-video-ru-one-resolved", "response": "{\"slots\": [\"city\", \"duration\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 204, "completion_tokens": 10, "total_tokens": 214}}
+{"id": "tour-video-ru-all-resolved", "response": "{\"slots\": [\"city\", \"duration\"]}", "finish_reason": "stop", "usage": {"prompt_tokens": 218, "completion_tokens": 10, "total_tokens": 228}}
+{"id": "tour-video-kk-one-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 242, "completion_tokens": 6, "total_tokens": 248}}
+{"id": "tour-video-kk-all-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 256, "completion_tokens": 6, "total_tokens": 262}}
+{"id": "equipment-ru-one-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 210, "completion_tokens": 6, "total_tokens": 216}}
+{"id": "equipment-ru-all-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 238, "completion_tokens": 6, "total_tokens": 244}}
+{"id": "equipment-kk-one-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 245, "completion_tokens": 6, "total_tokens": 251}}
+{"id": "equipment-kk-all-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 274, "completion_tokens": 6, "total_tokens": 280}}
+{"id": "invitation-ru-one-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 219, "completion_tokens": 6, "total_tokens": 225}}
+{"id": "invitation-ru-all-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 231, "completion_tokens": 6, "total_tokens": 237}}
+{"id": "invitation-kk-one-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 271, "completion_tokens": 6, "total_tokens": 277}}
+{"id": "invitation-kk-all-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 287, "completion_tokens": 6, "total_tokens": 293}}
+{"id": "meal-plan-ru-one-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 208, "completion_tokens": 6, "total_tokens": 214}}
+{"id": "meal-plan-ru-all-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 225, "completion_tokens": 6, "total_tokens": 231}}
+{"id": "meal-plan-kk-one-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 248, "completion_tokens": 6, "total_tokens": 254}}
+{"id": "meal-plan-kk-all-resolved", "response": "{\"slots\": []}", "finish_reason": "stop", "usage": {"prompt_tokens": 265, "completion_tokens": 6, "total_tokens": 271}}
