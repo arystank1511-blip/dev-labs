@@ -1,0 +1,348 @@
+{
+  "capture_kind": "actual_local_asr_on_original_synthetic_tts",
+  "model_files": {
+    "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+    "config.json": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+    "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+  },
+  "settings": {
+    "language": "en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 2,
+    "beam_size": 1,
+    "temperature": 0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "voice": "slt",
+    "snr_db": 0.0,
+    "seed": 20270102
+  },
+  "versions": {
+    "python": "3.12.16",
+    "faster_whisper": "1.1.1",
+    "ctranslate2": "4.9.5",
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "captures": [
+    {
+      "id": "timer",
+      "variant": "clean",
+      "language": "en",
+      "reference": "Set the timer for five minutes.",
+      "audio": {
+        "sha256": "344fd9ce6e842a2f2438edc79fd9426a79a6999c792a254f8020a75591529332",
+        "sample_rate": 16000,
+        "frames": 31920,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": null,
+      "hypothesis": "Set the timer for 5 minutes.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "Set the timer for 5 minutes."
+        }
+      ]
+    },
+    {
+      "id": "timer",
+      "variant": "noisy",
+      "language": "en",
+      "reference": "Set the timer for five minutes.",
+      "audio": {
+        "sha256": "83ff691afca6750a477a63637f77fd3f56dd9f91f600ef3fbdfb7a126f98eb6d",
+        "sample_rate": 16000,
+        "frames": 31920,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": {
+        "seed": 20270102,
+        "sample_rate": 16000,
+        "frames": 31920,
+        "requested_snr_db": 0.0,
+        "measured_snr_db": -1.7808386129386362e-06,
+        "clipped_samples": 0,
+        "signal_rms": 5122.657519650111,
+        "output_noise_rms": 5122.658569931386
+      },
+      "hypothesis": "Thought we found it from five minutes.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "Thought we found it from five minutes."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "variant": "clean",
+      "language": "en",
+      "reference": "Write the answer in your notebook.",
+      "audio": {
+        "sha256": "cae5d1ede28467113a9c40e93e3894432d459ad814cdbe60886a58db4695dc48",
+        "sample_rate": 16000,
+        "frames": 33520,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": null,
+      "hypothesis": "Right answer in your notebook.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "Right answer in your notebook."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "variant": "noisy",
+      "language": "en",
+      "reference": "Write the answer in your notebook.",
+      "audio": {
+        "sha256": "d05b7d013f3925925de55630e7d44550807da21c7171546323e10d989e046c78",
+        "sample_rate": 16000,
+        "frames": 33520,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": {
+        "seed": 20270103,
+        "sample_rate": 16000,
+        "frames": 33520,
+        "requested_snr_db": 0.0,
+        "measured_snr_db": 0.00020163625086538597,
+        "clipped_samples": 2,
+        "signal_rms": 5834.166051706469,
+        "output_noise_rms": 5834.030617598469
+      },
+      "hypothesis": "Hi, even so many people",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "Hi, even so many people"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "variant": "clean",
+      "language": "en",
+      "reference": "The plan includes three exercises.",
+      "audio": {
+        "sha256": "fccab92b44757a48ab0faef56445add655b2ba4842e06cde7ca8f0dc0bc95f2c",
+        "sample_rate": 16000,
+        "frames": 44000,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": null,
+      "hypothesis": "The plan includes three exercises.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2720,
+          "text": "The plan includes three exercises."
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "variant": "noisy",
+      "language": "en",
+      "reference": "The plan includes three exercises.",
+      "audio": {
+        "sha256": "cdd22049d230c235fe9524e6e1424d1d7e858f76949c81cf494361e98aa3c343",
+        "sample_rate": 16000,
+        "frames": 44000,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": {
+        "seed": 20270104,
+        "sample_rate": 16000,
+        "frames": 44000,
+        "requested_snr_db": 0.0,
+        "measured_snr_db": 0.00023384314170551133,
+        "clipped_samples": 2,
+        "signal_rms": 5379.30508406565,
+        "output_noise_rms": 5379.160263359801
+      },
+      "hypothesis": "The fire is too hot for fire",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2600,
+          "text": "The fire is too hot for fire"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "variant": "clean",
+      "language": "en",
+      "reference": "Check the formula before submitting.",
+      "audio": {
+        "sha256": "74e16e5b7545a17ca7f7acf4c5801185d1ad8486601c1f5d8bdba161bb83425d",
+        "sample_rate": 16000,
+        "frames": 40640,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": null,
+      "hypothesis": "Check the formula before submitting.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "Check the formula before submitting."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "variant": "noisy",
+      "language": "en",
+      "reference": "Check the formula before submitting.",
+      "audio": {
+        "sha256": "dd93701b3d8d4a86a58232fc7eb31ee584892c4487061bac47fe2579c6588bb6",
+        "sample_rate": 16000,
+        "frames": 40640,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": {
+        "seed": 20270105,
+        "sample_rate": 16000,
+        "frames": 40640,
+        "requested_snr_db": 0.0,
+        "measured_snr_db": 5.398744954990846e-05,
+        "clipped_samples": 1,
+        "signal_rms": 5348.12308142031,
+        "output_noise_rms": 5348.089840078344
+      },
+      "hypothesis": "That's the formula of the course of the day.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2500,
+          "text": "That's the formula of the course of the day."
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "variant": "clean",
+      "language": "en",
+      "reference": "Take the north bus to the library.",
+      "audio": {
+        "sha256": "1547cc60e90c21e3343d52954a1d190ec78b14bf7df2a9ff060f64c37dee99bd",
+        "sample_rate": 16000,
+        "frames": 34960,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": null,
+      "hypothesis": "Take the North West to the Library.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "Take the North West to the Library."
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "variant": "noisy",
+      "language": "en",
+      "reference": "Take the north bus to the library.",
+      "audio": {
+        "sha256": "a4e4be0a2c43414a22de5ed7dbfb26f02e1280ac990ab57153ac5c1d6784bedd",
+        "sample_rate": 16000,
+        "frames": 34960,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": {
+        "seed": 20270106,
+        "sample_rate": 16000,
+        "frames": 34960,
+        "requested_snr_db": 0.0,
+        "measured_snr_db": -3.6257550230931e-07,
+        "clipped_samples": 0,
+        "signal_rms": 5376.901910221657,
+        "output_noise_rms": 5376.902134669933
+      },
+      "hypothesis": "I can walk across the river.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "I can walk across the river."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "variant": "clean",
+      "language": "en",
+      "reference": "Return the book on Monday.",
+      "audio": {
+        "sha256": "27ab262eda032e3fa1f85e4bad66933a2e2f611dab54642fe256fc208a8e2421",
+        "sample_rate": 16000,
+        "frames": 30000,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": null,
+      "hypothesis": "Return the boypaw Monday.",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "Return the boypaw Monday."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "variant": "noisy",
+      "language": "en",
+      "reference": "Return the book on Monday.",
+      "audio": {
+        "sha256": "9cfba3107aebc94fd563b9cc623ef2eb2911b9b568a5d8525a59a1afdbeb7ff9",
+        "sample_rate": 16000,
+        "frames": 30000,
+        "channels": 1,
+        "sample_width_bytes": 2
+      },
+      "noise": {
+        "seed": 20270107,
+        "sample_rate": 16000,
+        "frames": 30000,
+        "requested_snr_db": 0.0,
+        "measured_snr_db": 2.9427921373095412e-05,
+        "clipped_samples": 1,
+        "signal_rms": 5965.3178313174,
+        "output_noise_rms": 5965.297620767411
+      },
+      "hypothesis": "I can't find anybody behind me",
+      "segments": [
+        {
+          "start_ms": 0,
+          "end_ms": 2000,
+          "text": "I can't find anybody behind me"
+        }
+      ]
+    }
+  ]
+}
