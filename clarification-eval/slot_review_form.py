@@ -7,6 +7,7 @@ from pathlib import Path
 from local_probe import VOCAB
 from slot_review import fingerprint
 from prompt_check import read_rows
+from retriage_view import render_brief
 from triage_plan import QUESTIONS
 
 STYLE = """
@@ -90,7 +91,7 @@ def render(rows):
         esc=lambda s:escape(s,quote=True)
         parts.append(f'<article data-id="{esc(key)}" data-fingerprint="{esc(row["fingerprint"])}" '
                      f'data-proposed="{esc(json.dumps(proposed,separators=(",",":")))}"><h2>{esc(key)} ({lang})</h2>'
-                     f'<pre>{escape(brief)}</pre><p class="notice">Model proposal: '
+                     f'{render_brief(brief,lang)}<p class="notice">Model proposal: '
                      f'{escape("unavailable" if proposed is None else ", ".join(proposed) or "no questions")}</p><fieldset><legend>Required slots</legend>')
         for slot in VOCAB:
             checked=" checked" if proposed is not None and slot in proposed else ""
