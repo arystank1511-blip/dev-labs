@@ -1,0 +1,6 @@
+{"id":"q-timer","language":"en","text":"timer minutes","relevant":["timer"],"facts":[{"id":"duration","sources":["timer"],"accepted":["five minutes","5 minutes"],"forbidden":["ten minutes","10 minutes"]}]}
+{"id":"q-record","language":"en","text":"write answer","relevant":["record"],"facts":[{"id":"target","sources":["record"],"accepted":["notebook"],"forbidden":["phone"]}]}
+{"id":"q-count","language":"en","text":"plan exercises","relevant":["count"],"facts":[{"id":"number","sources":["count"],"accepted":["three exercises","3 exercises"],"forbidden":["two exercises","2 exercises"]}]}
+{"id":"q-check","language":"en","text":"check submitting","relevant":["check"],"facts":[{"id":"object","sources":["check"],"accepted":["formula"],"forbidden":[]}]}
+{"id":"q-route","language":"en","text":"bus library","relevant":["route"],"facts":[{"id":"direction","sources":["route"],"accepted":["north bus"],"forbidden":["south bus"]}]}
+{"id":"q-book","language":"en","text":"return book","relevant":["book"],"facts":[{"id":"day","sources":["book"],"accepted":["Monday"],"forbidden":["Tuesday"]}]}
